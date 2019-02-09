@@ -34,6 +34,8 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="320px" target="_blank"></a>
 
-# AWSデバイス証明書、パブリックキー、プライベートキーの取り込み
+# モノの証明書、パブリックキー、プライベートキーの取り込み
 
-* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したAWSデバイス証明書、パブリックキー、プライベートキーをソースコードに取り込みます
+* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、パブリックキー、プライベートキーをソースコードに取り込みます
+
+* 
