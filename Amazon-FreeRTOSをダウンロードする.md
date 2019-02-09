@@ -19,6 +19,10 @@ GR-ROSEで実験する場合は、3 からダウンロードしてください�
 |2|試作品|×|〇|×|
 |3|試作品|×|×|〇|
 
+# Amazon Web Servicesからダウンロードする
+
+# GitHub(aws)からダウンロードする
+
 # GitHub(renesas-rx)からダウンロードする
 
 [RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
