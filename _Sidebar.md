@@ -11,6 +11,8 @@
 1. [[シャドウを使用しAWSからRX65Nを制御]]
 1. [[ElasticSearchを使用しRX65Nに接続されたセンサデータをAWSで可視化]]
 1. [[Lambdaを使用しAWS経由でRX65N間のM2M通信]]
+# OTAの活用
+1. [[OTAの活用]] 
 # Tracealyzerの活用
 1. [[Tracealyzerの活用]] 
 # Amazon FreeRTOSのシステムに関する考察
