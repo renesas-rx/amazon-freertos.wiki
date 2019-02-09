@@ -8,7 +8,6 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_login.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_login.png" width="320px" target="_blank"></a>
 
-# AWSマネジメントコンソールにログイン
 * AWS のサービス -> すべてのサービス -> IoT Core
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" width="320px" target="_blank"></a>
