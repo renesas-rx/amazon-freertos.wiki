@@ -71,11 +71,29 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things2.png" width="320px" target="_blank"></a>
 
 * Thing Registry にデバイスを追加 -> 名前(任意) -> 次へ
+* 名前をテキストエディタ等にメモ(後で使用します)
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things3.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things3.png" width="320px" target="_blank"></a>
 
-* モノに証明書を追加 -> 証明書の作成 -> 証明書をダウンロード
+* モノに証明書を追加 -> 証明書の作成 -> **証明書/パブリックキー/プライベートキー**をダウンロード
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things4.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things4.png" width="320px" target="_blank"></a>
 
+**証明書/パブリックキー/プライベートキー** は必ずここでダウンロードしてください。
+
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things5.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things5.png" width="320px" target="_blank"></a>
+
+* モノにポリシーを追加
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things6.png" width="320px" target="_blank"></a>
+
+# AWS IoTのエンドポイントを確認する
+
+* エンドポイントをテキストエディタ等にメモ(後で使用します)
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_confirm_custom_endpoint.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_confirm_custom_endpoint.png" width="320px" target="_blank"></a>
+
+# Amazon FreeRTOS をダウンロード
+
+[RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
+
