@@ -3,4 +3,12 @@
 	* AWS利用検討時には、AWS無料利用枠が使用可能です。
 		* [AWS無料利用枠](https://aws.amazon.com/jp/free/?sc_iplace=hero-static-text-link&sc_icontent=awssm-evergreen-1st-visit-text-link&sc_icampaign=acq_aws_takeover-1st-visit&trk=ha_awssm-evergreen-1st-visit-text-link)
 
-# AWSログイン
+# AWSマネジメントコンソールにログイン
+* [Amazon Web Services](https://aws.amazon.com/jp/?nc2=h_lg) -> アカウント -> AWSマネジメントコンソール
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_login.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_login.png" width="320px" target="_blank"></a>
+
+# AWSマネジメントコンソールにログイン
+* AWS のサービス -> すべてのサービス -> IoT Core
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" width="320px" target="_blank"></a>
