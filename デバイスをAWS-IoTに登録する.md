@@ -12,3 +12,14 @@
 * AWS のサービス -> すべてのサービス -> IoT Core
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" width="320px" target="_blank"></a>
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" width="320px" target="_blank"></a>
+
+# 安全性のポリシーを作成
+
+* 安全性 -> ポリシー -> ポリシーの作成
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" width="320px" target="_blank"></a>
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" width="320px" target="_blank"></a>
+
