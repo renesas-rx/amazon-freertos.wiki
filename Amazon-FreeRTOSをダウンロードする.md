@@ -5,6 +5,10 @@
 1. [GitHub(aws)](https://github.com/aws/amazon-freertos) からダウンロードする
 1. [GitHub(renesas-rx)](https://github.com/renesas-rx/amazon-freertos) からダウンロードする
 
+GR-ROSEで実験する場合は、3 からダウンロードしてください。
+
+--
+
 1. は量産製品搭載ソフトウェア開発向けです。Amazon FreeRTOS Qualification Programによる検証に合格したパッケージがダウンロードできます。ただし、最新版のコードや、検証に使用したRXマイコンボード以外のパッケージは含まれません。
 1. は試作品搭載ソフトウェア開発向けです。最新版のコードが含まれます。検証に使用したRXマイコンボード以外のパッケージは含まれません。
 1. は試作品搭載ソフトウェア開発向けです。最新版のコードは含まれません。検証に使用したRXマイコンボード以外のパッケージが含まれます。
