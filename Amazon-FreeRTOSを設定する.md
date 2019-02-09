@@ -10,38 +10,38 @@
 # e2 studio 起動 / プロジェクトインポート
 * e2 studio のアイコンをダブルクリックして起動
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" width="480px" target="_blank"></a>
 
 * ワークスペースを指定
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio2.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio2.png" width="480px" target="_blank"></a>
 
 * e2 studio起動確認
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio3.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio3.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio3.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio3.png" width="480px" target="_blank"></a>
 
 * プロジェクトインポート
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio4.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio4.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio4.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio4.png" width="480px" target="_blank"></a>
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" width="480px" target="_blank"></a>
 
 * 参照ボタンで ${base_folder}\demos\renesas\rx65n-gr-rose\gnurx-e2studio を指定
 	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示される
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="480px" target="_blank"></a>
 
 * 復元ボタンを押す
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio7.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio7.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio7.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio7.png" width="480px" target="_blank"></a>
 
 * プロジェクト -> すべてをビルド -> 0 errors を確認
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="480px" target="_blank"></a>
 
 * プロジェクトエクスプローラ -> aws_demos -> application_code -> common_demos -> include -> aws_credential.h
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" width="480px" target="_blank"></a>
 
 * 以下2種(WIFI利用の場合4種)マクロに設定を施します。 " " の中身を置き換える
 	* clientcredentialMQTT_BROKER_ENDPOINT -> [AWS IoTのエンドポイントを確認する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B) で確認した エンドポイント の名前
@@ -59,11 +59,11 @@
 * Generate and save aws_clientcredential_key.h ボタンを押す
 * 生成された aws_clientcredential_key.h を ${base_folder}\demos\common\include\aws_clientcredential_key.h に上書き
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="480px" target="_blank"></a>
 
 * プロジェクト -> すべてをビルド -> 0 errors を確認
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="480px" target="_blank"></a>
 
 # セキュリティに関する Amazon からの重要なメッセージ
 * 「モノの証明書」と「プライベートキー(秘密鍵)」は、AWS接続のための「アカウント名」「パスワード」に相当するデータです

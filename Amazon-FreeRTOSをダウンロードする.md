@@ -29,19 +29,19 @@
 
 * IoT Core のコントロールパネル -> ソフトウェア -> ダウンロードの設定
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" width="480px" target="_blank"></a>
 
 * Amazon FreeRTOS デバイスソフトウェア
 	* ブラウザ上で様々なコンフィグレーションが可能です
 	* コンフィグレーションに応じた最小構成のプロジェクトを自動生成可能です
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" width="480px" target="_blank"></a>
 
 # GitHub(aws)からダウンロードする
 
 [Amazon FreeRTOS](https://github.com/aws/amazon-freertos) -> [release build](https://github.com/aws/amazon-freertos/releases) -> 最新版
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" width="480px" target="_blank"></a>
 
 * git リポジトリからクローンすることも可能です。
 	* https://github.com/aws/amazon-freertos.git
@@ -50,7 +50,7 @@
 
 [RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download.png" width="320px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download.png" width="480px" target="_blank"></a>
 
 * git リポジトリからクローンすることも可能です。
 	* https://github.com/renesas-rx/amazon-freertos.git
