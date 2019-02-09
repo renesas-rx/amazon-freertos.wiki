@@ -49,9 +49,15 @@
 	* clientcredentialWIFI_SSID (WIFI利用の場合) -> 接続するアクセスポンとのSSID
 	* clientcredentialWIFI_PASSWORD (WIFI利用の場合) -> 接続するアクセスポイントのパスワード
 
-# モノの証明書、パブリックキー、プライベートキーの取り込み
+# モノの証明書、プライベートキーの取り込み
 
-* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、パブリックキー、プライベートキーをソースコードに取り込みます
+* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、プライベートキーをソースコードに取り込みます
+* ${base_folder}\tools\certificate_configuration\CertificateConfigurator.html を起動
+* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、プライベートキーの以下2ファイルをCertificateConfigurator.htmlに指定
+	* xxxxxxxxxx-certificate.pem.crt
+	* xxxxxxxxxx-private.pem.key
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="320px" target="_blank"></a>
 
 # セキュリティに関する Amazon からの重要なメッセージ
 * 「モノの証明書」と「プライベートキー(秘密鍵)」は、AWS接続のための「アカウント名」「パスワード」に相当するデータです
