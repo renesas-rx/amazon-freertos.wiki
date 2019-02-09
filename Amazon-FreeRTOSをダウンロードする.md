@@ -27,7 +27,15 @@
 
 * [IoT Core のコントロールパネルに移動](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#iot-core-%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%AB%E3%83%91%E3%83%8D%E3%83%AB%E3%81%AB%E7%A7%BB%E5%8B%95)
 
+* IoT Core のコントロールパネル -> ソフトウェア -> ダウンロードの設定
+
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" width="320px" target="_blank"></a>
+
+* Amazon FreeRTOS デバイスソフトウェア
+	* ユーザがブラウザ上で様々なコンフィグレーションが可能です
+	* コンフィグレーションに応じた最小構成のプロジェクトを自動生成可能です
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" width="320px" target="_blank"></a>
 
 # GitHub(aws)からダウンロードする
 
