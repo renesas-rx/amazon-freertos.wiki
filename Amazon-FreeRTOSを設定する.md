@@ -60,6 +60,8 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="320px" target="_blank"></a>
 
+* 生成された aws_clientcredential_key.h を ${base_folder}\demos\common\include\aws_clientcredential_key.h に上書き
+
 # セキュリティに関する Amazon からの重要なメッセージ
 * 「モノの証明書」と「プライベートキー(秘密鍵)」は、AWS接続のための「アカウント名」「パスワード」に相当するデータです
 * これらは厳重に管理されるべきです
