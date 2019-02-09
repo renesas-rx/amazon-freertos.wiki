@@ -21,5 +21,61 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" width="320px" target="_blank"></a>
 
+* 名前を入力(任意文字列) -> アドバンストモード
+
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" width="320px" target="_blank"></a>
 
+* 以下コードをコピー
+
+```
+{
+	"Version": "2012-10-17",
+	"Statement":
+	[
+		{
+			"Effect": "Allow",
+			"Action": "iot:Connect",
+			"Resource": "*"
+		},
+		{
+			"Effect": "Allow",
+			"Action": "iot:Publish",
+			"Resource": "*"
+		},
+		{
+			"Effect": "Allow",
+			"Action": "iot:Subscribe",
+			"Resource": "*"
+		},
+		{
+			"Effect": "Allow",
+			"Action": "iot:Receive",
+			"Resource": "*"
+		}
+	]
+}
+```
+
+* ポリシー構文 に コピー済みのコードをペースト -> 作成
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy3.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy3.png" width="320px" target="_blank"></a>
+
+# デバイス(モノ)をAWS IoTに登録する
+
+* 管理 -> モノ -> モノの登録
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things.png" width="320px" target="_blank"></a>
+
+* AWS IoT モノを作成する -> 単一のモノを作成する
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things2.png" width="320px" target="_blank"></a>
+
+* Thing Registry にデバイスを追加 -> 名前(任意) -> 次へ
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things3.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things3.png" width="320px" target="_blank"></a>
+
+* モノに証明書を追加 -> 証明書の作成 -> 証明書をダウンロード
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things4.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things4.png" width="320px" target="_blank"></a>
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things5.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_register_things5.png" width="320px" target="_blank"></a>
