@@ -32,7 +32,7 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download.png" width="320px" target="_blank"></a>
 
 * Amazon FreeRTOS デバイスソフトウェア
-	* ユーザがブラウザ上で様々なコンフィグレーションが可能です
+	* ブラウザ上で様々なコンフィグレーションが可能です
 	* コンフィグレーションに応じた最小構成のプロジェクトを自動生成可能です
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_amazon_freertos_download2.png" width="320px" target="_blank"></a>
