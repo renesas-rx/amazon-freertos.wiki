@@ -14,4 +14,4 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 # AWSの各種サービスを使用する
 1. [[シャドウを使用しAWSからRX65Nを制御]]
 1. [[ElasticSearchを使用しRX65Nに接続されたセンサデータをAWSから可視化]]
-1. [[Lambdaを使用しAWS経由でM2M通信]]
+1. [[Lambdaを使用しAWS経由でRX65N間のM2M通信]]
