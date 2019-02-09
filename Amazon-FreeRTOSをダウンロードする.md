@@ -23,6 +23,8 @@
 
 # Amazon Web Servicesからダウンロードする
 
+* [AWSマネジメントコンソールにログイン](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%AB%E3%81%AB%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3-1)
+
 # GitHub(aws)からダウンロードする
 
 [Amazon FreeRTOS](https://github.com/aws/amazon-freertos) -> [release build](https://github.com/aws/amazon-freertos/releases) -> 最新版
