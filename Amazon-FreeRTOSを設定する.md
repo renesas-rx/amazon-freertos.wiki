@@ -1,16 +1,13 @@
 # はじめに
-
 * RX MCUs Amazon FreeRTOS は様々な環境に対応しています
 * 本項では、e2 studio/GCC/GR-ROSE の環境を例に説明します
 * 図中や説明中にある環境特有の言葉はご利用の環境の言葉に適宜読み替えてください
 
 # ベースフォルダの定義
-
 * ダウンロード後解凍またはgitでクローンした Amazon FreeRTOS のルートフォルダを ${base_folder} と表記します
 * ${base_folder} には demos や lib や tests フォルダが存在します
 
 # e2 studio 起動 / プロジェクトインポート
-
 * e2 studio のアイコンをダブルクリックして起動
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio.png" width="320px" target="_blank"></a>
@@ -43,9 +40,11 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="320px" target="_blank"></a>
 
 * プロジェクトエクスプローラ -> aws_demos -> application_code -> common_demos -> include -> aws_credential.h
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio8.png" width="320px" target="_blank"></a>
-	* 以下マクロに設定を施します。 " " の中身を置き換えます。
-		* clientcredentialMQTT_BROKER_ENDPOINT -> [AWS IoTのエンドポイントを確認する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B) で確認した エンドポイント の名前
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" width="320px" target="_blank"></a>
+
+* 以下マクロに設定を施します。 " " の中身を置き換えます。
+	* clientcredentialMQTT_BROKER_ENDPOINT -> [AWS IoTのエンドポイントを確認する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B) で確認した エンドポイント の名前
 		* clientcredentialIOT_THING_NAME -> [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で登録した モノ の名前
 		* clientcredentialWIFI_SSID (WIFI利用の場合) -> 接続するアクセスポンとのSSID
 		* clientcredentialWIFI_PASSWORD (WIFI利用の場合) -> 接続するアクセスポイントのパスワード
