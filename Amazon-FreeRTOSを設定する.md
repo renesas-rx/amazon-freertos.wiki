@@ -27,7 +27,7 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio5.png" width="320px" target="_blank"></a>
 
 * 参照ボタンで ${base_folder}\demos\renesas\rx65n-gr-rose\gnurx-e2studio を指定
-	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示されます。
+	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示される
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="320px" target="_blank"></a>
 
@@ -43,7 +43,7 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" width="320px" target="_blank"></a>
 
-* 以下2種(WIFI利用の場合4種)マクロに設定を施します。 " " の中身を置き換えます。
+* 以下2種(WIFI利用の場合4種)マクロに設定を施します。 " " の中身を置き換える
 	* clientcredentialMQTT_BROKER_ENDPOINT -> [AWS IoTのエンドポイントを確認する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B) で確認した エンドポイント の名前
 	* clientcredentialIOT_THING_NAME -> [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で登録した モノ の名前
 	* clientcredentialWIFI_SSID (WIFI利用の場合) -> 接続するアクセスポンとのSSID
@@ -51,11 +51,12 @@
 
 # モノの証明書、プライベートキーの取り込み
 
-* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、プライベートキーをソースコードに取り込みます
+* [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、プライベートキーをソースコードに取り込み
 * ${base_folder}\tools\certificate_configuration\CertificateConfigurator.html を起動
 * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で生成したモノの証明書、プライベートキーの以下2ファイルをCertificateConfigurator.htmlに指定
 	* xxxxxxxxxx-certificate.pem.crt
 	* xxxxxxxxxx-private.pem.key
+* Generate and save aws_clientcredential_key.h ボタンを押す
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="320px" target="_blank"></a>
 
