@@ -54,3 +54,6 @@
 
 * git リポジトリからクローンすることも可能です。
 	* https://github.com/renesas-rx/amazon-freertos.git
+
+# Amazon FreeRTOSを設定する
+[Amazon FreeRTOSを設定する](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B)
