@@ -30,7 +30,7 @@
 1. [[SDIO無線LANモジュールを用いた通信性能評価]]
 1. [[Tracealyzerを用いた通信中のCPU負荷率評価]]
 # セキュリティに関する考察
-1. [[モノの証明書や秘密鍵、WIFIパスワード等の重要データをRX65N Trusted Secure IPで秘匿する方法]]
+1. [[モノの証明書に紐づく秘密鍵等の重要データをRX65N Trusted Secure IPで秘匿する方法]]
 1. [[SSL/TLS通信のセッション鍵をRX65N Trusted Secure IPで秘匿する方法]]
 1. [[セキュアブート/セキュアアップデートの実現方法]]
 1. [[RX65N Trusted Secure IPの鍵管理メカニズム]]
