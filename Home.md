@@ -17,6 +17,8 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[Lambdaを使用しAWS経由でRX65N間のM2M通信]]
 # Tracealyzerの活用
 1. [[Tracealyzerの活用]] 
+# OTAの活用
+1. [[OTAの活用]] 
 # Amazon FreeRTOSのシステムに関する考察
 1. [[ソフトウェアアーキテクチャ]]
 1. [[機能ブロックとAPIプロトタイプ]]
