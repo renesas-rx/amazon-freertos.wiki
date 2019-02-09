@@ -1,7 +1,7 @@
 # はじめに
 
 * RX MCUs Amazon FreeRTOS には以下3種類のダウンロード方法があります
-1. [Amazon Web Services](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B/_edit#amazon-web-services%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
+1. [Amazon Web Services](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#amazon-web-services%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 1. [GitHub(aws)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubaws%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 1. [GitHub(renesas-rx)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubrenesas-rx%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 
