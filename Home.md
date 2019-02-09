@@ -1,7 +1,13 @@
 Welcome to the amazon-freertos wiki!
-Now we are trying translating to English.
-Currently, simple version of description exists in following URL.
-[RX MCUs Amazon FreeRTOS: readme](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas)
+* Now we are trying translating this documents to English.
+* Currently, simple version of document exists in following URL.
+	* [RX MCUs Amazon FreeRTOS: readme](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas)
+
+Following contents are for Japanese only.
+
+----
+
+# はじめに
 
 RX65Nを用いたAmazon FreeRTOSの使用方法を解説します。
 Amazon FreeRTOSを用いてRX65NをAWS(Amazon Web Services)に接続することが可能です。
