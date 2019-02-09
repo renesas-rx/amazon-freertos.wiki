@@ -40,3 +40,5 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[セキュアブート/セキュアアップデートの実現方法]]
 1. [[NIST FIPS140-2 CMVPとTrusted Secure IP]]
 1. [[Trusted Secure IP と Arm TrustZone]]
+1. [[EEMBC SecureMark]]
+1. [[Trusted Secure IPの暗号処理性能評価]]
