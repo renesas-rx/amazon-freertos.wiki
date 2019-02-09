@@ -25,6 +25,10 @@
 
 # GitHub(aws)からダウンロードする
 
+[Amazon FreeRTOS](https://github.com/aws/amazon-freertos) -> [release build](https://github.com/aws/amazon-freertos/releases) -> 最新版
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/github_download2.png" width="320px" target="_blank"></a>
+
 # GitHub(renesas-rx)からダウンロードする
 
 [RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
