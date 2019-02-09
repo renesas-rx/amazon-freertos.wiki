@@ -43,14 +43,14 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio9.png" width="320px" target="_blank"></a>
 
-* 以下マクロに設定を施します。 " " の中身を置き換えます。
+* 以下2種(WIFI利用の場合4種)マクロに設定を施します。 " " の中身を置き換えます。
 	* clientcredentialMQTT_BROKER_ENDPOINT -> [AWS IoTのエンドポイントを確認する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B) で確認した エンドポイント の名前
-		* clientcredentialIOT_THING_NAME -> [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で登録した モノ の名前
-		* clientcredentialWIFI_SSID (WIFI利用の場合) -> 接続するアクセスポンとのSSID
-		* clientcredentialWIFI_PASSWORD (WIFI利用の場合) -> 接続するアクセスポイントのパスワード
-			* 「モノの証明書」と「秘密鍵」は、AWS接続のための「アカウント名」「パスワード」に相当するデータです
-			* これらは厳重に管理されるべきです
-			* [モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%A2%E3%83%8E%E3%81%AE%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AB%E7%B4%90%E3%81%A5%E3%81%8F%E7%A7%98%E5%AF%86%E9%8D%B5%E7%AD%89%E3%81%AE%E9%87%8D%E8%A6%81%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95) で対策可能です
+	* clientcredentialIOT_THING_NAME -> [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) で登録した モノ の名前
+	* clientcredentialWIFI_SSID (WIFI利用の場合) -> 接続するアクセスポンとのSSID
+	* clientcredentialWIFI_PASSWORD (WIFI利用の場合) -> 接続するアクセスポイントのパスワード
+		* 「モノの証明書」と「秘密鍵」は、AWS接続のための「アカウント名」「パスワード」に相当するデータです
+		* これらは厳重に管理されるべきです
+		* [モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%A2%E3%83%8E%E3%81%AE%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AB%E7%B4%90%E3%81%A5%E3%81%8F%E7%A7%98%E5%AF%86%E9%8D%B5%E7%AD%89%E3%81%AE%E9%87%8D%E8%A6%81%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95) で対策可能です
 
 # モノの証明書、パブリックキー、プライベートキーの取り込み
 
