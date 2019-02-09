@@ -34,7 +34,7 @@
 1. [[モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法]]
 1. [[SSL/TLS通信のマスターシークレットをTrusted Secure IPで秘匿する方法]]
 1. [[セキュアブート/セキュアアップデートの実現方法]]
-1. [[NIST FIPS140-2 CMVPとRX65N Trusted Secure IP]]
+1. [[NIST FIPS140-2 CMVPとTrusted Secure IP]]
 1. [[Trusted Secure IP と Arm TrustZone]]
 
 
