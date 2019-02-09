@@ -95,5 +95,5 @@
 
 # Amazon FreeRTOS をダウンロード
 
-[RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
+[Amazon FreeRTOS をダウンロード](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B)
 
