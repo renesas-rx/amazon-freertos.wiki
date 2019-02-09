@@ -5,9 +5,9 @@
 1. [GitHub(aws)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubaws%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 1. [GitHub(renesas-rx)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubrenesas-rx%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 
-RX65N Renesas Starter Kit で実験する場合は、1 からダウンロードしてください。
-最新版のAmazon FreeRTOSカーネルを使用したい場合は、2 からダウンロードしてください。
-GR-ROSEで実験する場合は、3 からダウンロードしてください。
+	* RX65N Renesas Starter Kit で実験する場合は、1 からダウンロードしてください。
+	* 最新版のAmazon FreeRTOSカーネルを使用したい場合は、2 からダウンロードしてください。
+	* GR-ROSEで実験する場合は、3 からダウンロードしてください。
 
 --
 
