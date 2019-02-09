@@ -57,10 +57,9 @@
 	* xxxxxxxxxx-certificate.pem.crt
 	* xxxxxxxxxx-private.pem.key
 * Generate and save aws_clientcredential_key.h ボタンを押す
+* 生成された aws_clientcredential_key.h を ${base_folder}\demos\common\include\aws_clientcredential_key.h に上書き
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio10.png" width="320px" target="_blank"></a>
-
-* 生成された aws_clientcredential_key.h を ${base_folder}\demos\common\include\aws_clientcredential_key.h に上書き
 
 * プロジェクト -> すべてをビルド -> 0 errors を確認
 
