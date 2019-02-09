@@ -1,3 +1,19 @@
+# はじめに
+
+* RX MCUs Amazon FreeRTOS には以下3種類のダウンロード方法があります
+1. [Amazon Web Services](https://aws.amazon.com/jp/?nc2=h_lg) からダウンロードする
+1. [GitHub(aws)](https://github.com/aws/amazon-freertos) からダウンロードする
+1. [GitHub(renesas-rx)](https://github.com/renesas-rx/amazon-freertos) からダウンロードする
+
+1. は量産製品搭載ソフトウェア開発向けです。Amazon FreeRTOS Qualification Programによる検証に合格したパッケージがダウンロードできます。ただし、最新版のコードや、検証に使用したRXマイコンボード以外のパッケージは含まれません。
+1. は試作品搭載ソフトウェア開発向けです。最新版のコードが含まれます。検証に使用したRXマイコンボード以外のパッケージは含まれません。
+1. は試作品搭載ソフトウェア開発向けです。最新版のコードは含まれません。検証に使用したRXマイコンボード以外のパッケージが含まれます。
+
+|No|対象|Amazon FreeRTOS Qualification Programによる検証|最新版|検証に使用したRXマイコンボード以外のパッケージ|
+|:-:|:-:|:-:|:-:|:-:|
+|1|量産製品|〇|×|×|
+|2|試作品|×|〇|×|
+|3|試作品|×|×|〇|
 
 [RX MCUs Amazon FreeRTOS](https://github.com/renesas-rx/amazon-freertos) -> [release build](https://github.com/renesas-rx/amazon-freertos/releases) -> 最新版
 
