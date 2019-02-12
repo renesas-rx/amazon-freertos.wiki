@@ -79,6 +79,7 @@
 * GR-ROSEに搭載されているRX65Nは[Trusted Secure IP](https://www.renesas.com/jp/ja/about/press-center/news/2017/news20171113.html)というセキュリティIP内蔵品です
 * 輸出規制該当品のため需要者特定が必要ですが、[ルネサス技術お問い合わせ窓口](https://www.renesas.com/jp/ja/support/contact.html)に問い合わせることで[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)を提供可能です
 * また、Amazon FreeRTOS内蔵の mbed TLS の Trusted Secure IP対応カスタム版(開発中) も合わせて提供可能です
+* RX65N@120MHz Trusted Secure IPでSSL/TLSのTLS_RSA_WITH_AES_128_CBC_SHAをアクセラレートし 40Mbps 程度の性能を確認(詳細評価中)しております
 
 # Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する
 [Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%80%81RX65N%E3%82%92AWS-IoT%E3%81%AB%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B)
