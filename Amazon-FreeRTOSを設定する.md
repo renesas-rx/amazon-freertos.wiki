@@ -29,6 +29,8 @@
 * 参照ボタンで ${base_folder}\demos\renesas\rx65n-gr-rose\gnurx-e2studio を指定
 	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示される
 
+* 無線LANを使用する場合は、${base_folder}\demos\renesas\rx65n-gr-rose-uart-esp8266/gnurx-e2studio/ を指定
+
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="480px" target="_blank"></a>
 
 * 復元ボタンを押す
