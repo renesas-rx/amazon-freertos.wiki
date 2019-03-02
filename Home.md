@@ -1,4 +1,14 @@
 Welcome to the amazon-freertos wiki!
+* Now we are trying translating this documents to English.
+* Currently, simple version of document exists in following URL.
+	* [RX MCUs Amazon FreeRTOS: readme](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas)
+* If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services](https://docs.aws.amazon.com/freertos/latest/userguide/getting_started_renesas.html).
+
+Currently, following contents are for Japanese only.
+
+----
+
+# はじめに
 
 RX65Nを用いたAmazon FreeRTOSの使用方法を解説します。
 Amazon FreeRTOSを用いてRX65NをAWS(Amazon Web Services)に接続することが可能です。
@@ -27,6 +37,8 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[タスク切り替えと割り込み発生時のレイテンシ]]
 1. [[ネットワークインタフェースとデバイスドライバの結合]]
 1. [[Amazon FreeRTOS Qualification Program]]
+1. [[Amazon FreeRTOS ROM/RAM容量考察]]
+1. [[Amazon FreeRTOS でFreeRTOS+TCPのみ使う方法]]
 # Amazon FreeRTOSの通信性能に関する考察
 1. [[TCP/IP層の通信性能評価]]
 1. [[SSL/TLS層の通信性能評価]]
@@ -40,3 +52,5 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[セキュアブート/セキュアアップデートの実現方法]]
 1. [[NIST FIPS140-2 CMVPとTrusted Secure IP]]
 1. [[Trusted Secure IP と Arm TrustZone]]
+1. [[EEMBC SecureMark]]
+1. [[Trusted Secure IPの暗号処理性能評価]]

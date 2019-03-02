@@ -29,6 +29,8 @@
 * 参照ボタンで ${base_folder}\demos\renesas\rx65n-gr-rose\gnurx-e2studio を指定
 	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示される
 
+* 無線LANを使用する場合は、${base_folder}\demos\renesas\rx65n-gr-rose-uart-esp8266/gnurx-e2studio/ を指定
+
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/e2_studio6.png" width="480px" target="_blank"></a>
 
 * 復元ボタンを押す
@@ -75,7 +77,11 @@
  * DURING AN EVALUATION PHASE AND IS NOT GOOD PRACTICE FOR PRODUCTION SYSTEMS 
  * WHICH MUST STORE KEYS SECURELY. */
 ```
-* [モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%A2%E3%83%8E%E3%81%AE%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AB%E7%B4%90%E3%81%A5%E3%81%8F%E7%A7%98%E5%AF%86%E9%8D%B5%E7%AD%89%E3%81%AE%E9%87%8D%E8%A6%81%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95) で対策可能です
+* このセキュリティリスクは [モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%A2%E3%83%8E%E3%81%AE%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AB%E7%B4%90%E3%81%A5%E3%81%8F%E7%A7%98%E5%AF%86%E9%8D%B5%E7%AD%89%E3%81%AE%E9%87%8D%E8%A6%81%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95) で対策可能です
+* GR-ROSEに搭載されているRX65Nは[Trusted Secure IP](https://www.renesas.com/jp/ja/about/press-center/news/2017/news20171113.html)というセキュリティIP内蔵品です
+* 輸出規制該当品のため需要者特定が必要ですが、[ルネサス技術お問い合わせ窓口](https://www.renesas.com/jp/ja/support/contact.html)に問い合わせることで[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)を提供可能です
+* また、Amazon FreeRTOS内蔵の mbed TLS の Trusted Secure IP対応カスタム版(開発中) も合わせて提供可能です
+* RX65N@120MHz Trusted Secure IPでSSL/TLSのTLS_RSA_WITH_AES_128_CBC_SHAをアクセラレートし 40Mbps 程度の性能を確認(詳細評価中)しております
 
 # Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する
 [Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%80%81RX65N%E3%82%92AWS-IoT%E3%81%AB%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B)
