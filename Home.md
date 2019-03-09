@@ -54,3 +54,7 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[Trusted Secure IP と Arm TrustZone]]
 1. [[EEMBC SecureMark]]
 1. [[Trusted Secure IPの暗号処理性能評価]]
+# Amazon FreeRTOS 関連外部リンク集
+1. [Amazon FreeRTOS](https://aws.amazon.com/freertos/)
+1. [Amazon FreeRTOS の使用開始](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-getting-started.html)
+1. [[Amazon FreeRTOS ドキュメント](https://docs.aws.amazon.com/freertos/)
