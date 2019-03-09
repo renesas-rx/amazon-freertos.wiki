@@ -57,4 +57,8 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 # Amazon FreeRTOS 関連外部リンク集
 1. [Amazon FreeRTOS](https://aws.amazon.com/freertos/)
 1. [Amazon FreeRTOS の使用開始](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-getting-started.html)
-1. [[Amazon FreeRTOS ドキュメント](https://docs.aws.amazon.com/freertos/)
+1. [Amazon FreeRTOS ドキュメント](https://docs.aws.amazon.com/freertos/)
+	1. [Amazon FreeRTOS ユーザーガイド](https://docs.aws.amazon.com/freertos/latest/userguide/index.html)
+	1. [Amazon FreeRTOS API リファレンス](https://docs.aws.amazon.com/freertos-kernel/latest/ref/welcome.html)
+	1. [FreeRTOS カーネルリファレンスマニュアル](https://docs.aws.amazon.com/freertos-kernel/latest/dg/about.html)
+	1. [FreeRTOS カーネル開発者ガイド](https://docs.aws.amazon.com/freertos-kernel/latest/dg/about.html)
