@@ -120,7 +120,7 @@
 1. initial firmwareがtemporary areaにnext firmwareを書き込む
 1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
-1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
+1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 1. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
 1. 以下繰り返し
 
@@ -213,10 +213,10 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-12. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
+1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
- |                      |  buffer              |  (invalid firmware)  | <896KB>   |
+ |                      |  buffer              |  blank               | <896KB>   |
  |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
  |                      |  Bootloader(mirror)  |  Bootloader          | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
