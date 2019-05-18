@@ -49,15 +49,15 @@
 * 本稿では、以下のようにバンク面を定義する。bank0は実行面(execute area)、bank1はバッファ(temporary area)である。
 
 ```
- +---------------------------------+ 0xFFE00000 -
+ +---------------------------------+ 0xFFE00000 +
  |                                 |            |
- +       temporary area            +            | bank1
+ |       temporary area            |            | bank1
  |                                 |            |
- +---------------------------------+ 0xFFF00000 -
+ +---------------------------------+ 0xFFF00000 +
  |                                 |            |
- +       execute area              +            | bank0
+ |       execute area              |            | bank0
  |                                 |            |
- +---------------------------------+ 0xFFFFFFFF -
+ +---------------------------------+ 0xFFFFFFFF +
 ```
 
 * バンクスワップを実行すると(具体的にはフラッシュAPIのR_FLASH_Control()でバンクスワップコマンドを発行した後にリセット)、bank0にあるコードとbank1にあるコードがスワップ(入れ替わる)する。
@@ -89,17 +89,18 @@
 
 ### メモリマップ定義
 * ファームウェアアップデート機構を実現するためのRX65Nのメモリマップを以下のように定義する
+* contents は初期状態(ブランクチップ)ではblankとし、以降説明時に何かを書き込んだ場合、contents部分が新しいデータ名に置き換わる
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   temporary area                |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   execute area                  |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  contents            | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  contents            | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  contents            | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  contents            | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
 * ブートローダ用の128KBはブート時に実行したい処理に依存するため、ユーザ依存である
@@ -113,16 +114,16 @@
 ### ファームウェア書き込み順序
 1. BootloaderをROMライタで書き込む
 1. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
-1. Bootloaderのロード機能を使用し、temporary areaに初期ファームウェアを書き込む
-1. Bootloaderがtemporary areaの初期ファームウェアが正しいことを検証する
+1. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
+1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
-1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにある初期ファームウェアが正しいことを検証する
-1. Bootloader(mirror)が初期ファームウェアにジャンプする（初期ファームウェアが起動する）
-1. 初期ファームウェアがtemporary areaに次期ファームウェアを書き込む
-1. 初期ファームウェアがtemporary areaの次期ファームウェアが正しいことを検証する
+1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+1. initial firmwareがtemporary areaにnext firmwareを書き込む
+1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
-1. bank0に再配置されたBootloaderがbank0に再配置されたtemporary areaにある次期ファームウェアが正しいことを検証する
-1. Bootloaderが次期ファームウェアにジャンプする（次期ファームウェアが起動する）
+1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
+1. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
 1. 以下繰り返し
 
 ### ファームウェア書き込み順序(図解)
@@ -130,93 +131,104 @@
 1. BootloaderをROMライタで書き込む
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   blank                         |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  blank               | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  blank               | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  blank               | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
 1. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  blank               | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  blank               | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
-1. Bootloaderのロード機能を使用し、temporary areaに初期ファームウェアを書き込む
+1. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   initial firmware              |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  initial firmware    | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  blank               | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
-1. Bootloaderがtemporary areaの初期ファームウェアが正しいことを検証する
+1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   blank                         |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   initial firmware              |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  blank               | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  initial firmware    | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
-1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにある初期ファームウェアが正しいことを検証する
-1. Bootloader(mirror)が初期ファームウェアにジャンプする（初期ファームウェアが起動する）
-1. 初期ファームウェアがtemporary areaに次期ファームウェア(next firmware)を書き込む
+1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+1. initial firmwareがtemporary areaにnext firmwareを書き込む
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   next firmware                 |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   initial firmware              |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  next firmware       | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  initial firmware    | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
-1. 初期ファームウェアがtemporary areaの次期ファームウェアが正しいことを検証する
+1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 
 ```
- +---------------------------------+ 0xFFE00000 -
- |   initial firmware              |  <896KB>   |
- +---------------------------------+ 0xFFEE0000 | bank1
- |   Bootloader(mirror)            |  <128KB>   |
- +---------------------------------+ 0xFFF00000 -
- |   next firmware                 |  <896KB>   |
- +---------------------------------+ 0xFFFE0000 | bank0
- |   Bootloader                    |  <128KB>   |
- +---------------------------------+ 0xFFFFFFFF -
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  initial firmware    | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  next firmware       | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 
-1. bank0に再配置されたBootloaderがbank0に再配置されたtemporary areaにある次期ファームウェアが正しいことを検証する
-1. Bootloaderが次期ファームウェアにジャンプする（次期ファームウェアが起動する）
+1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
+
+```
+ +----------------------+----------------------+----------------------+ 0xFFE00000-
+ |                      |  buffer              |  (invalid firmware)  | <896KB>   |
+ |  temporary area      +----------------------+----------------------+ 0xFFEE0000| bank1
+ |                      |  Bootloader(mirror)  |  Bootloader          | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFF00000-
+ |                      |  user application    |  next firmware       | <896KB>   |
+ |  execute area        +----------------------+----------------------+ 0xFFFE0000| bank0
+ |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+```
+
+1. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
 1. 以下繰り返し
-
-
