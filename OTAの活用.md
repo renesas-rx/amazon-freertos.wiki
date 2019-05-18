@@ -116,6 +116,7 @@
 1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+1. FAWとFSPRによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。
 1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 1. initial firmwareがtemporary areaにnext firmwareを書き込む
 1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
@@ -187,8 +188,9 @@
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
-8. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
-9. initial firmwareがtemporary areaにnext firmwareを書き込む
+8. FAWとFSPRによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。
+9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+10. initial firmwareがtemporary areaにnext firmwareを書き込む
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  next firmware       | <896KB>   |
@@ -200,8 +202,8 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-10. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
-11. ソフトウェアリセットを発行し、バンクスワップする
+11. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
+12. ソフトウェアリセットを発行し、バンクスワップする
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  initial firmware    | <896KB>   |
@@ -213,7 +215,7 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-12. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
+13. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <896KB>   |
@@ -225,8 +227,8 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-13. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
-14. 以下繰り返し
+14. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
+15. 以下繰り返し
 
 ## RX65Nでの実装方針(要件との照らし合わせ)
 1. ブートローダは不揮発性メモリに格納され、上書きできてはいけない
