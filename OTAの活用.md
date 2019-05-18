@@ -251,7 +251,12 @@
 ```
 
 2. ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない。電子署名はOTA image signerと互換である必要がある。詳しくはAppendix I: OTA Updatesを参照。
-    * aaa
+    * ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない: OK。以下4ケースを想定。
+        * case1: Amazon Web Services を使用する際はOTA image signer互換 (RSA2048 + SHA256)
+        * case2: Amazon Web Services を使用しない場合は独自形式 (SHA1)
+        * case3: Amazon Web Services を使用する際はOTA image signer互換 (RSA2048 + SHA256) + ファームウェア暗号化が必要な場合はTSIP連携
+        * case4: Amazon Web Services を使用しない場合は独自形式 (SHA1) + ファームウェア暗号化が必要な場合はTSIP連携
+            * 2019/05/18時点のブートローダはまずcase2で実装
 
 1. ブートローダは直前にインストールされていたアプリケーションにロールバックできてはいけない
 1. ブートローダは少なくとも1個のイメージでブートできるようシステムを維持できなければならない
