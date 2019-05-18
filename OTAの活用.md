@@ -129,7 +129,6 @@
 
 ### ファームウェア書き込み順序(図解)
 1. ブランクチップを用意する
-
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <896KB>   |
@@ -141,9 +140,7 @@
  |                      |  Bootloader          |  blank               | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. BootloaderをROMライタで書き込む
-
+2. BootloaderをROMライタで書き込む
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <896KB>   |
@@ -155,9 +152,7 @@
  |                      |  Bootloader          |  Bootloader          | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
-
+3. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <896KB>   |
@@ -169,9 +164,7 @@
  |                      |  Bootloader          |  Bootloader          | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
-
+4. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  initial firmware    | <896KB>   |
@@ -183,10 +176,8 @@
  |                      |  Bootloader          |  Bootloader          | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
-1. ソフトウェアリセットを発行し、バンクスワップする
-
+5. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
+6. ソフトウェアリセットを発行し、バンクスワップする
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <896KB>   |
@@ -198,11 +189,9 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
-1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
-1. initial firmwareがtemporary areaにnext firmwareを書き込む
-
+7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+8. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+9. initial firmwareがtemporary areaにnext firmwareを書き込む
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  next firmware       | <896KB>   |
@@ -214,10 +203,8 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
-1. ソフトウェアリセットを発行し、バンクスワップする
-
+10. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
+11. ソフトウェアリセットを発行し、バンクスワップする
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  initial firmware    | <896KB>   |
@@ -229,9 +216,7 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
-
+12. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを(invalid firmware)としてマークする
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  (invalid firmware)  | <896KB>   |
@@ -243,6 +228,5 @@
  |                      |  Bootloader          |  Bootloader(mirror)  | <128KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-
-1. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
-1. 以下繰り返し
+13. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
+14. 以下繰り返し
