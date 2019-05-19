@@ -274,3 +274,57 @@
     * このセルフテストが失敗するならば、ブートローダは直前の正常なイメージにロールバックできなければならない: OK
     * もしセルフテストに成功するならば、ブートローダは直前の正常なイメージを削除し、新しいOTAイメージを正常なイメージと認識するようマークすることができる: OK
 
+## 電源断対策
+* ブートローダの重要要件として、イメージの正当性検証がある
+* イメージが壊れたまま実行すると、壊れた命令をCPUが取り込み不正命令実行割り込みが起きてシステムが停止するためである
+* この対策として、システム起動時にイメージ全体の署名を検証（またはハッシュチェック）して、1ビットたりとも間違った値になっていないことを検証しなければならない
+* 署名検証やハッシュではなく、16bit のチェックサムでOKなのでは、という誤解があるが、たとえば隣り合うビットのON/OFFが入れ替わるような壊れ方をした場合、総和自体は変わらずチェックサムが合ってしまう問題がある
+* 従ってイメージの正当性検証には署名検証やハッシュを用いることが一般的である
+    * 署名検証の場合は、限られた開発者（秘密鍵を持つ者）しか署名生成が出来ない特徴がある（一方で鍵のハンドリングを考える必要がある）
+    * ハッシュの場合は、すべての開発者がハッシュを生成できる特徴がある（一方で鍵のハンドリングを考える必要がない）
+         * と、一長一短なので、どちらも実現できるようにする
+             * Amazon Web Servicesに繋ぐときは署名検証が推奨されているので署名検証方式とする
+             * Amazon Web Servicesに繋がないときはハッシュ方式とする
+                 * ひとまず実験段階ではハッシュ方式で実現しておく
+* イメージが壊れたかどうかは、署名検証かハッシュで確認できるが、署名値やハッシュ値自体が壊れるケースもある
+* 署名値やハッシュ値はフラッシュメモリなどの不揮発性メモリに保持される
+* これらの値に対してもハッシュ値を付けておき、壊れても良いようにミラーリングしておく機構を採用する
+* 実際の実装は以下の通り
+    * [電源断対策のコード](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L61)
+    * FIRMWARE_UPDATE_CONTROL_BLOCK_SUBにあるprogram_hash0とprogram_hash1がそれぞれbank0とbank1のハッシュ値の入れ物
+    * FIRMWARE_UPDATE_CONTROL_BLOCKは、FIRMWARE_UPDATE_CONTROL_BLOCK_SUBを抱えており、そのハッシュ値はhash_sha1で保持する
+
+```
+typedef struct _firmware_update_control_block_sub
+{
+    uint32_t user_program_max_cnt;
+    uint32_t lifecycle_state;
+    uint8_t program_hash0[SHA1_HASH_LENGTH_BYTE_SIZE];
+    uint8_t program_hash1[SHA1_HASH_LENGTH_BYTE_SIZE];
+}FIRMWARE_UPDATE_CONTROL_BLOCK_SUB;
+
+typedef struct _firmware_update_control_block
+{
+    FIRMWARE_UPDATE_CONTROL_BLOCK_SUB data;
+    uint8_t hash_sha1[SHA1_HASH_LENGTH_BYTE_SIZE];
+}FIRMWARE_UPDATE_CONTROL_BLOCK;
+```
+
+    * FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
+
+```
+#pragma section _FIRMWARE_UPDATE_CONTROL_BLOCK
+static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data = {FIRMWARE_UPDATE_CONTROL_BLOCK_INITIAL_DATA};
+#pragma section
+
+#pragma section _FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
+static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mirror = {FIRMWARE_UPDATE_CONTROL_BLOCK_INITIAL_DATA};
+#pragma section
+```
+
+    * FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
+    * 壊れたかどうか検査する関数は以下
+        * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
+
+
+
