@@ -310,7 +310,7 @@ typedef struct _firmware_update_control_block
 }FIRMWARE_UPDATE_CONTROL_BLOCK;
 ```
 
-    * FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
+* FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
 
 ```
 #pragma section _FIRMWARE_UPDATE_CONTROL_BLOCK
@@ -322,9 +322,9 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 #pragma section
 ```
 
-    * FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
-    * 壊れたかどうか検査する関数は以下
-        * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
+* FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
+* 壊れたかどうか検査する関数は以下
+    * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
 
 
 
