@@ -355,7 +355,7 @@ typedef struct _firmware_update_control_block
     uint8_t hash_sha1[SHA1_HASH_LENGTH_BYTE_SIZE];
 }FIRMWARE_UPDATE_CONTROL_BLOCK;
 ```
-## [user application const data mirror のデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
+## [user applicationのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
 ```
 typedef struct _PKCS_CONTROL_BLOCK
 {
