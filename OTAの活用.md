@@ -334,9 +334,9 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 |  boot loader        +---------------------------------------+ 0x00100100 + C_FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
 |                     | bootloader const data mirror          |   <256B>   | 
 +---------------------+---------------------------------------+ 0x00100200 + C_PKCS11_STORAGE
-|                     | user application const data           |   <4KB>    | 
+|                     | Amazon FreeRTOS PKCS const data       |   <4KB>    | 
 |  const data of      +---------------------------------------+ 0x00102200 + C_PKCS11_STORAGE_MIRROR
-|  user application   | user application const data mirror    |   <4KB>    | 
+|  user application   | Amazon FreeRTOS PKCS const data mirror|   <4KB>    | 
 |                     +---------------------------------------+ 0x00104200 + 
 |                     | free area for user application        |<about 15KB>| 
 |---------------------+---------------------------------------+ 0x00108000 +
