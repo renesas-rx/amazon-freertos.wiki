@@ -325,7 +325,7 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 * 壊れたかどうか検査する関数は以下
     * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
 
-## データフラッシュのメモリマップ
+## 定数データのハンドリング(データフラッシュに保持するデータ構造、メモリマップなど)
 ```
                                                                              (section name)
 +---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
@@ -356,7 +356,7 @@ typedef struct _PKCS_CONTROL_BLOCK
     uint8_t hash_sha256[PKCS_SHA256_LENGTH];
 } PKCS_CONTROL_BLOCK;
 ```
-## データフラッシュ周りの課題など雑多な情報
+### データフラッシュ周りの課題など雑多な情報
 * ユーザアプリ側もデータフラッシュを使用する
 * AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/rx65n-ota-experimental/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
 * こちらも書き込み中電源断等で内容が壊れる可能性があるので、自動復旧機構をつけておく
