@@ -325,7 +325,8 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 * 壊れたかどうか検査する関数は以下
     * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
 
-## データフラッシュを用いたシステム上定数データのハンドリング考察
+## データフラッシュを用いたシステム上定数データのハンドリング
+### メモリマップ
 ```
                                                                              (section name)
 +---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
@@ -340,7 +341,7 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 |                     | free area for user application        |<about 15KB>| 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
-## [boot loaderのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L82)
+### [boot loaderのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L82)
 ```
 typedef struct _firmware_update_control_block
 {
@@ -348,7 +349,7 @@ typedef struct _firmware_update_control_block
     uint8_t hash_sha1[SHA1_HASH_LENGTH_BYTE_SIZE];
 }FIRMWARE_UPDATE_CONTROL_BLOCK;
 ```
-## [user applicationのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
+### [user applicationのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
 ```
 typedef struct _PKCS_CONTROL_BLOCK
 {
