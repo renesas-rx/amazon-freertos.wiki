@@ -416,3 +416,4 @@ insert USB memory includes "userprog.rsu"
 1. user_applicationにcredential情報が入ってないので、AWS接続に失敗する
 1. AWS関連のセットアップは以下参照
     * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
+1. Amazon FreeRTOS OTAを含めた全体の動作は現在設計中。近日公開予定。
