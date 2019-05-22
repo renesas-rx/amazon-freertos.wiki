@@ -325,7 +325,7 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 * 壊れたかどうか検査する関数は以下
     * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
 
-## 定数データのハンドリング(データフラッシュに保持するデータ構造、メモリマップなど)
+## データフラッシュを用いたシステム上定数データのハンドリング考察
 ```
                                                                              (section name)
 +---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
