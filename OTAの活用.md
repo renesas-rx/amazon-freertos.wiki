@@ -340,13 +340,6 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 |                     | free area for user application        |<about 15KB>| 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
-* ユーザアプリ側もデータフラッシュを使用する
-* AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/rx65n-ota-experimental/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
-* こちらも書き込み中電源断等で内容が壊れる可能性があるので、自動復旧機構をつけておく
-* bootloader側のSHAはSHA1だが、user application側はSHA256。bootloader側はそのうちSHA256に直す
-* また、SHAだけでのイメージ検証はAWS非使用時を想定したものであり、AWS利用時はRSA2048/SHA256の署名検証とする。
-    * RSAは輸出規制対象。mbed TLSを改造なしで流用すること（公知の技術）で動作可能なコードを公開可能な予定
-
 ## [boot loaderのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L82)
 ```
 typedef struct _firmware_update_control_block
@@ -363,6 +356,13 @@ typedef struct _PKCS_CONTROL_BLOCK
     uint8_t hash_sha256[PKCS_SHA256_LENGTH];
 } PKCS_CONTROL_BLOCK;
 ```
+## データフラッシュ周りの課題など雑多な情報
+* ユーザアプリ側もデータフラッシュを使用する
+* AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/rx65n-ota-experimental/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
+* こちらも書き込み中電源断等で内容が壊れる可能性があるので、自動復旧機構をつけておく
+* bootloader側のSHAはSHA1だが、user application側はSHA256。bootloader側はそのうちSHA256に直す
+* また、SHAだけでのイメージ検証はAWS非使用時を想定したものであり、AWS利用時はRSA2048/SHA256の署名検証とする。
+    * RSAは輸出規制対象。mbed TLSを改造なしで流用すること（公知の技術）で動作可能なコードを公開可能な予定
 
 # 実機動作確認方法
 ## 手順まとめ
