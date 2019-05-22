@@ -330,12 +330,12 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 ```
                                                                              (section name)
 +---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
-|                     | bootloader const data                 |   <256B>   | 
+|  const data of      | bootloader const data                 |   <256B>   | 
 |  boot loader        +---------------------------------------+ 0x00100100 + C_FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
 |                     | bootloader const data mirror          |   <256B>   | 
 +---------------------+---------------------------------------+ 0x00100200 + C_PKCS11_STORAGE
 |                     | user application const data           |   <4KB>    | 
-|                     +---------------------------------------+ 0x00102200 + C_PKCS11_STORAGE_MIRROR
+|  const data of      +---------------------------------------+ 0x00102200 + C_PKCS11_STORAGE_MIRROR
 |  user application   | user application const data mirror    |   <4KB>    | 
 |                     +---------------------------------------+ 0x00104200 + 
 |                     | free area for user application        |<about 15KB>| 
