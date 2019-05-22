@@ -327,7 +327,7 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 
 # 実機動作確認方法
 ## 手順まとめ
-1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込む
+1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/rx65n-rsk/e2studio/ccrx)
 1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用(デフォルト)からブートローダから起動する用に変更する
     * デバッグ用(デフォルト): 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
