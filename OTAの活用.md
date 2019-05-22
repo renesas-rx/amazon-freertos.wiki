@@ -365,6 +365,12 @@ typedef struct _PKCS_CONTROL_BLOCK
 * また、SHAだけでのイメージ検証はAWS非使用時を想定したものであり、AWS利用時はRSA2048/SHA256の署名検証とする。
     * RSAは輸出規制対象。mbed TLSを改造なしで流用すること（公知の技術）で動作可能なコードを公開可能な予定
 
+### user application から bootloader側で保持するハッシュ値の書換方法
+* OTAでファームウェアをダウンロードして来たらイメージ全体(0xFFE00000-0xFFEE0000)のSHA1の値を求めて、boot loaderのデータ構造体のprogram_hash0かprogram_hash1のどちらかに書いてlifecycle_stateにLIFECYCLE_STATE_UPDATINGを書き込んでバンクスワップ＆リセット
+* program_hash0かprogram_hash1のどちらに書くかは、それまでに何度バンクスワップしているかに依存するため、program_hash0かprogram_hash1に書く前にどちらに書くべきか調べる必要がある
+* execute areaのuser application全域のSHA1値を求めて、program_hash0かprogram_hash1のうち合致しない方が古いファームウェアのハッシュ値である。そちらは上書きして消して構わない。
+* うまくハッシュ値をboot loaderのデータ構造体に保存できれば、リセット後にboot loaderが最終調整して新しいファームウェアで起動してくるはず
+
 # 実機動作確認方法
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
