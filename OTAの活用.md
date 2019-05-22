@@ -374,7 +374,7 @@ typedef struct _PKCS_CONTROL_BLOCK
 # ダウンロードデータフォーマット
 * MOTファイルはデバイスに書き込む為の実データ以外のデータ（SHAハッシュ値など）を保持する機構がない
     * コメント的な機能があるようだが、規格で明確になってないので使わない
-* ファームウェアアップデート時にファームウェアに対してSHAハッシュ値や署名値を持たせることは常套手段であるが組み込みシステム用のデータフォーマットに適切なものがないため、デファクトスタンダードが定まるか規格がなにか良いのが出てくるまで独自形式(.rsu)を規定しそれを使用する
+* ファームウェアアップデート時にファームウェアに対してSHAハッシュ値や署名値を持たせることは常套手段であるが組み込みシステム用のデータフォーマットに適切なものがないため、デファクトスタンダードが定まるか規格がなにか良いのが出てくるまで独自形式(.rsu(renesas secure update))を規定しそれを使用する
 * 以下のようなフォーマットとする。
 ```
 sha1 FpndfNBws7duMAk9ehXPsxl82ks=
@@ -396,6 +396,9 @@ upconst 1002d0 AAAAAAAAAAAAAAAAAAAAAA==
 * 1行1コマンド(必ず改行が最後にくる)で16バイト分固定なのでマイコン側で分解しやすい
 * 「コマンド+アドレス+実データのbase64エンコード」でASCIIコードのみのフォーマット
 * コマンドは好きに拡張可能
+* [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
+    * Visual Studio (C#) でデバッグ可能
+
 # 実機動作確認方法
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
