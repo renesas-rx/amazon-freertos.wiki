@@ -325,5 +325,48 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 * 壊れたかどうか検査する関数は以下
     * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
 
-
-
+# 実機動作確認方法
+## 手順まとめ
+1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込む
+    * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/rx65n-rsk/e2studio/ccrx)
+1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用(デフォルト)からブートローダから起動する用に変更する
+    * デバッグ用(デフォルト): 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
+    * ブートローダから起動する用: 0xFFFDFF80=EXEPTVECT, 0xFFFDFFFC=RESETVECT
+1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
+    * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
+1. userprog.rsu をUSBメモリのルートにコピー
+1. RX65N RSKのG1CUSB端子とPCを繋ぎ、PCでCOMポートを開きターミナルソフト起動
+    * ボーレート: 115200 bps
+    * データ: 8bit
+    * パリティ: none
+    * ストップ: 1bit
+    * フロー制御: none
+    * 改行コード: CRLF
+1. RX65N RSKのJ7を1-2ショート、J16を2-3ショートとする。（USBホスト設定）
+1. RX65N RSKにACアダプタで給電する
+1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
+1. e2 studio でboot_loaderプロジェクトを実行する
+1. ターミナルソフトに以下のようなメッセージが出ることを確認
+```
+-------------------------------------------------
+RX65N secure boot program
+-------------------------------------------------
+Checking data flash...
+data flash(main) hash check...OK
+data flash(mirror) hash check...OK
+OK
+Checking flash ROM status.
+status = LIFECYCLE_STATE_BLANK
+bank info = 1. (start bank = 0)
+start installing user program.
+erase bank1 secure boot mirror area...OK
+copy secure boot from bank0 to bank1...OK
+========== install user program phase ==========
+insert USB memory includes "userprog.rsu"
+```
+1. USBメモリをRX65N RSKのUSB0_1に挿しこむ
+1. user_application のインストールが始まる
+1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
+1. user_applicationにcredential情報が入ってないので、AWS接続に失敗する
+1. AWS関連のセットアップは以下参照
+    * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
