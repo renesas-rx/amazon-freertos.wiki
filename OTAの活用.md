@@ -330,15 +330,15 @@ static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mi
 ```
                                                                              (section name)
 +---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
-|  const data of      | bootloader const data                 |   <256B>   | 
-|  boot loader        +---------------------------------------+ 0x00100100 + C_FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
-|                     | bootloader const data mirror          |   <256B>   | 
-+---------------------+---------------------------------------+ 0x00100200 + C_PKCS11_STORAGE
-|                     | Amazon FreeRTOS PKCS const data       |   <4KB>    | 
-|  const data of      +---------------------------------------+ 0x00102200 + C_PKCS11_STORAGE_MIRROR
-|  user application   | Amazon FreeRTOS PKCS const data mirror|   <4KB>    | 
-|                     +---------------------------------------+ 0x00104200 + 
-|                     | free area for user application        |<about 15KB>| 
+|  const data of      | bootloader const data                 |   <4KB>    | 
+|  boot loader        +---------------------------------------+ 0x00101000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
+|                     | bootloader const data mirror          |   <4KB>    | 
++---------------------+---------------------------------------+ 0x00102000 + C_PKCS11_STORAGE
+|                     | Amazon FreeRTOS PKCS const data       |   <8KB>    | 
+|  const data of      +---------------------------------------+ 0x00104000 + C_PKCS11_STORAGE_MIRROR
+|  user application   | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
+|                     +---------------------------------------+ 0x00106000 + 
+|                     | free area for user application        |   <8KB>    | 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
 ### [boot loaderのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L82)
