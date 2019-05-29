@@ -405,6 +405,14 @@ upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
 * コマンドは好きに拡張可能
 * [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
     * Visual Studio (C#) でデバッグ可能
+## ツール使用方法
+1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
+1. "Firm Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
+1. Encrypt User Program のチェックを外す
+1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
+1. User Program File Path にユーザアプリケーションのMOTファイルを指定する。
+    * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
+
 
 # 実機動作確認方法
 ## 手順まとめ
@@ -415,6 +423,7 @@ upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
 1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
     * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
+    * [MOTファイル変換ツールの使い方](aaaa)
 1. userprog.rsu をUSBメモリのルートにコピー
 1. RX65N RSKのG1CUSB端子とPCを繋ぎ、PCでCOMポートを開きターミナルソフト起動
     * ボーレート: 115200 bps
