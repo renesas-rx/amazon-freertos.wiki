@@ -385,20 +385,20 @@ typedef struct _PKCS_CONTROL_BLOCK
 * 以下のようなフォーマットとする。
 ```
 sha1 FpndfNBws7duMAk9ehXPsxl82ks=
-upconst 100200 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100210 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100220 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100230 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100240 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100250 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100260 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100270 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100280 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 100290 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1002a0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1002b0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1002c0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1002d0 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102000 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102010 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102020 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102030 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102040 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102050 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102060 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102070 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102080 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 102090 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 1020a0 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 1020b0 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 1020c0 AAAAAAAAAAAAAAAAAAAAAA==
+upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
 ```
 * 1行1コマンド(必ず改行が最後にくる)で16バイト分固定なのでマイコン側で分解しやすい
 * 「コマンド+アドレス+実データのbase64エンコード」でASCIIコードのみのフォーマット
@@ -412,7 +412,7 @@ upconst 1002d0 AAAAAAAAAAAAAAAAAAAAAA==
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/rx65n-rsk/e2studio/ccrx)
 1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用(デフォルト)からブートローダから起動する用に変更する
     * デバッグ用(デフォルト): 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
-    * ブートローダから起動する用: 0xFFFDFF80=EXEPTVECT, 0xFFFDFFFC=RESETVECT
+    * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
 1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
     * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
 1. userprog.rsu をUSBメモリのルートにコピー
