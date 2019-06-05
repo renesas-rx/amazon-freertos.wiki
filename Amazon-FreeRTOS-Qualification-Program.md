@@ -68,5 +68,5 @@ TEST(Full_TCP, AFQP_SOCKETS_CloseInvalidParams) PASS
 19 15800 [RunTests_task] FreeRTOS_connect: 40164 to 22da19c5ip:8883
 20 15800 [RunTests_task] Socket 40164 -> 22da19c5ip:8883 State eCLOSED->eCONNECT_SYN
 ```
-
+1. aiueo
 
