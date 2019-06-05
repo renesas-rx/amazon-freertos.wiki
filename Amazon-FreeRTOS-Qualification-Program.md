@@ -6,10 +6,12 @@
 # メモを書いている人
 * Signed-off-by: SheltyDog <hiroki.ishiguro.fv@renesas.com>
 
-# リファレンス
+# リファレンス情報
 * RXマイコンのAmazon FreeRTOS のCertificationは[v0.1.6](https://github.com/renesas-rx/amazon-freertos/releases/tag/v0.1.6)で取得
 * この環境でテストが全件OKになる方法をまず示す
 * RX65N RSK (2MB) のEtherを用いてテストを通している
+* 上記 v0.1.6 のパッケージ内にある Amazon FreeRTOS Qualification Developer Guide.pdf が重要。以下「ガイド」と呼称。
+    * \amazon-freertos-0.1.6\tests\Amazon FreeRTOS Qualification Developer Guide.pdf
 
 # ハードウェア環境
 ## 準備するもの
@@ -68,5 +70,25 @@ TEST(Full_TCP, AFQP_SOCKETS_CloseInvalidParams) PASS
 19 15800 [RunTests_task] FreeRTOS_connect: 40164 to 22da19c5ip:8883
 20 15800 [RunTests_task] Socket 40164 -> 22da19c5ip:8883 State eCLOSED->eCONNECT_SYN
 ```
-1. aiueo
+7. 「ガイド」の[5.13 Appendix M: TLS Server Setup]の通り進めて、TLSサーバのセットアップを行う
+1. Windows PCを使っている場合は、 cygwin をインストールして openssl を使ってTLS関連データの調整を行うと良いであろう
+1. ↑が終わったら、aws_tests\config_files\aws_test_runner_config.h の testrunnerFULL_TCP_ENABLED だけを 1 にして他を 0 にする (TCPだけまず実験する)
+    * 注意事項1：openssl出力のCAルート証明書データについて、以下ツールを使ってデータ変換すること
+        * PEMファイルからC言語変換を行うツール: \amazon-freertos\tools\certificate_configuration\PEMfileToCString.html
+    * 注意事項2: AWS接続時のCredential関係のデータ(秘密鍵とクライアント証明書)は、以下ツールを使ってデータ変換すること
+        * \amazon-freertos\tools\certificate_configuration\CertificateConfigurator.html
+    * 注意事項3: clientcredentialMQTT_BROKER_ENDPOINT にAWSのエンドポイント名を仕込んでおかないとDNSエラーになる。自分のアカウントのエンドポイント名を入れておくこと。
+        * \amazon-freertos\tests\common\include\aws_clientcredential.h
+
+1.  PC上のCygwinなどで以下コマンドでTLSとTCPのエコーサーバを起動する
+```
+go run tls_echo_server.go
+go run echo_server.go
+```
+11. Windowsの場合、ファイアウォールが働いて接続を受け付けない場合があるので、ファイアウォールの設定を確認すること
+1. TCPのテストができると以下のようなログになる
+```
+工事中
+```
+ 
 
