@@ -367,7 +367,7 @@ typedef struct _PKCS_CONTROL_BLOCK
 ```
 ### データフラッシュ周りの課題など雑多な情報
 * ユーザアプリ側もデータフラッシュを使用する
-* AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/rx65n-ota-experimental/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
+* AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/master/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
 * こちらも書き込み中電源断等で内容が壊れる可能性があるので、自動復旧機構をつけておく
 * bootloader側のSHAはSHA1だが、user application側はSHA256。bootloader側はそのうちSHA256に直す
 * また、SHAだけでのイメージ検証はAWS非使用時を想定したものであり、AWS利用時はRSA2048/SHA256の署名検証とする。
@@ -411,7 +411,7 @@ upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
 * 1行1コマンド(必ず改行が最後にくる)で16バイト分固定なのでマイコン側で分解しやすい
 * 「コマンド+アドレス+実データのbase64エンコード」でASCIIコードのみのフォーマット
 * コマンドは好きに拡張可能
-* [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
+* [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
     * Visual Studio (C#) でデバッグ可能
     * 「MOTファイル変換ツール」と呼称
 ## MOTファイル変換ツール使用方法
@@ -426,12 +426,12 @@ upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
 # 実機動作確認方法
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
-    * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/rx65n-rsk/e2studio/ccrx)
+    * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
 1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用(デフォルト)からブートローダから起動する用に変更する
     * デバッグ用(デフォルト): 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
 1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
-    * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/rx65n-ota-experimental/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
+    * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
     * [MOTファイル変換ツールの使用方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#mot%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%A4%89%E6%8F%9B%E3%83%84%E3%83%BC%E3%83%AB%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
 1. userprog.rsu をUSBメモリのルートにコピー
 1. RX65N RSKのG1CUSB端子とPCを繋ぎ、PCでCOMポートを開きターミナルソフト起動
