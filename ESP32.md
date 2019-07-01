@@ -28,3 +28,21 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" width="480px" target="_blank"></a>
 
 # AWSクライアント証明書、秘密鍵情報binデータの作成
+
+### 環境変数PATHの設定（Windows10環境）
+任意のディレクトリからpython.exeを実行するには、python.exeが保存されているディレクトリへPATHを設定しておきます。
+
+* スタートメニュー -> Windowsシステムツール -> コントロールパネル
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img　src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
+
+
+# 安全性のポリシーを作成
+
+* 安全性 -> ポリシー -> ポリシーの作成
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" width="480px" target="_blank"></a>
+
+* 名前を入力(任意文字列) -> アドバンストモード
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" width="480px" target="_blank"></a>
