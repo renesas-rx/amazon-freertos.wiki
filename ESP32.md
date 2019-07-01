@@ -34,7 +34,7 @@
 
 * スタートメニュー -> Windowsシステムツール -> コントロールパネル
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="300px" target="_blank"></a>
 
 * システムとセキュリティ -> システム
 
@@ -58,4 +58,48 @@
 
 ### pythonの使用
 
-* 事前準備（ソフトウェア）でダウンロードしたAT application for ESP32のzipフォルダを展開
+* スタートメニュー -> Windowsシステムツール -> コマンドプロンプト
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/command2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/command2.png" width="300px" target="_blank"></a>
+
+* 事前準備（ソフトウェア）でダウンロードしたAT application for ESP32のzipファイルを右クリック -> すべて展開
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/ESP32_AT_Vx.x.x_zip.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/ESP32_AT_Vx.x.x_zip.png" width="300px" target="_blank"></a>
+
+* "python"と入力しEnter -> "exit()"と入力しEnter
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_wakeup.PNG" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_wakeup.PNG" width="480px" target="_blank"></a>
+
+* "cd AT application for ESP32をインストールしたディレクトリ\esp32-at-masute\tools"と入力しEnter
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_work.PNG" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_work.PNG" width="480px" target="_blank"></a>
+
+* AWSクライアント証明書(xxx-certificate.pem.crt)、秘密鍵(xxx-private.pem.key)をAT application for ESP32をインストールしたディレクトリ中のtoolsフォルダ内に保存
+
+* コマンドプロンプトで"python AtPKI.py generate_bin -b at_cert.bin cert xxx-certificate.pem.crt"と入力しEnter -> "python AtPKI.py generate_bin -b at_key.bin key xxx-private.pem.key"と入力しEnter  
+※xxxはユーザにより異なります
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/bin_create_command.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/bin_create_command.png" width="600px" target="_blank"></a>
+
+* コマンドが正しく実行されると、toolsフォルダ内にat_cert.binとat_key.binが生成されます
+
+### Flash Download Toolsとbinデータの移動
+
+* 事前準備（ソフトウェア）でダウンロードしたFlash Download Toolsのzipファイルを展開
+
+* 展開したFlash Download Toolsと作成したat_cert.binとat_key.binをCドライブ直下などパスに2バイト文字や空白が入らない場所に移動
+  ※パスに2バイト文字や空白が入っているとFlash Download Toolsが起動できなかったり、うまくデータの書き込みが出来ないことがあります
+
+### PCとESP32の接続
+
+* ESP32へbinを書き込むためには以下のようにPCとESP32を接続します。
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/pc-esp32.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/pc-esp32.png" width="450px" target="_blank"></a>
+
+* PmodUSBUARTはESP32へ給電を行うため VCC <-> SYS をジャンパーで接続します
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" width="450px" target="_blank"></a>
+
+* PmodUSBUARTは以下の端子を使用します
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" width="450px" target="_blank"></a>
