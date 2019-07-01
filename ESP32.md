@@ -26,3 +26,5 @@
 ### Flash Download Toolsのインストール
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" width="480px" target="_blank"></a>
+
+# AWSクライアント証明書、秘密鍵情報binデータの作成
