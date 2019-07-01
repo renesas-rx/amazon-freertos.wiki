@@ -28,3 +28,10 @@
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_tools_download.png" width="480px" target="_blank"></a>
 
 # AWSクライアント証明書、秘密鍵情報binデータの作成
+
+### 環境変数PATHの設定（Windows10環境）
+任意のディレクトリからpython.exeを実行するには、python.exeが保存されているディレクトリへPATHを設定しておきます。
+
+* スタートメニュー -> Windowsシステムツール -> コントロールパネル
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
