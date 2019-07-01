@@ -34,15 +34,4 @@
 
 * スタートメニュー -> Windowsシステムツール -> コントロールパネル
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img　src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
-
-
-# 安全性のポリシーを作成
-
-* 安全性 -> ポリシー -> ポリシーの作成
-
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy.png" width="480px" target="_blank"></a>
-
-* 名前を入力(任意文字列) -> アドバンストモード
-
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_generate_security_policy2.png" width="480px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
