@@ -112,3 +112,10 @@
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_pin.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_pin.png" width="350px" target="_blank"></a>
 
+* PmodUSBUART / ESP32 配線表  
+
+    PmodUSBUART    ----- ESP32  
+    pin2(RxD)      ----- J2 Pin1(TxD)  
+    pin3(TxD)      ----- J2 Pin2(RxD)  
+    pin5(GND)      ----- Pmod Pin6(GND)  
+    pin6(Vcc)      ----- Pmod Pin7(Vcc)
