@@ -102,4 +102,12 @@
 
 * PmodUSBUARTは以下の端子を使用します
 
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_setting.png" width="450px" target="_blank"></a>
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_pin.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/pmodusbuart_pin.png" width="350px" target="_blank"></a>
+
+* ESP32のBOOTのディップスイッチをONにします
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_setting.png" width="350px" target="_blank"></a>
+
+* ESP32は以下の端子を使用します
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_pin.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/esp32_pin.png" width="350px" target="_blank"></a>
