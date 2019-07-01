@@ -55,3 +55,7 @@
 * 新規(N) -> Pythinをインストールしたディレクトリの中でScriptsディレクトリを入力 -> OK
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting2.png" width="480px" target="_blank"></a>
+
+### pythonの使用
+
+* 事前準備（ソフトウェア）でダウンロードしたAT application for ESP32のzipフォルダを展開
