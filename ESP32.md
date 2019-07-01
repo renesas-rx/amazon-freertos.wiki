@@ -35,3 +35,27 @@
 * スタートメニュー -> Windowsシステムツール -> コントロールパネル
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_path_setting.png" width="480px" target="_blank"></a>
+
+* システムとセキュリティ -> システム
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_system_setting.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_system_setting.png" width="480px" target="_blank"></a>
+
+* システムの詳細設定 -> 環境変数(N)...
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_system_parameter.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_system_parameter.png" width="480px" target="_blank"></a>
+
+* システム環境変数(S)の Path をクリック -> 編集(I)...
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_path.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_path.png" width="480px" target="_blank"></a>
+
+* 新規(N) -> Pythinをインストールしたディレクトリを入力 -> OK
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting1.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting1.png" width="480px" target="_blank"></a>
+
+* 新規(N) -> Pythinをインストールしたディレクトリの中でScriptsディレクトリを入力 -> OK
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting2.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_parameter_setting2.png" width="480px" target="_blank"></a>
+
+### pythonの使用
+
+* 事前準備（ソフトウェア）でダウンロードしたAT application for ESP32のzipフォルダを展開
