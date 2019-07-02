@@ -87,8 +87,8 @@
 
 * 事前準備（ソフトウェア）でダウンロードしたFlash Download Toolsのzipファイルを展開
 
-* 展開したFlash Download Toolsと作成したat_cert.binとat_key.binをCドライブ直下などパスに2バイト文字や空白が入らない場所に移動
-  ※パスに2バイト文字や空白が入っているとFlash Download Toolsが起動できなかったり、うまくデータの書き込みが出来ないことがあります
+* 展開したFlash Download Toolsと作成したat_cert.binとat_key.binをCドライブ直下などパスに2バイト文字や空白が入らない場所に移動  
+※パスに2バイト文字や空白が入っているとFlash Download Toolsが起動できなかったり、うまくデータの書き込みが出来ないことがあります
 
 ### PCとESP32の接続
 
@@ -119,3 +119,27 @@
     pin3(TxD)      ----- J2 Pin2(RxD)  
     pin5(GND)      ----- Pmod Pin6(GND)  
     pin6(Vcc)      ----- Pmod Pin7(Vcc)
+
+### ESP32へbinを書き込む
+
+* 先ほど移動したFlash Download Toolsフォルダにある実行ファイル（flash_download_tools_vx.x.x.exe）を起動するとCLIが立ち上がります -> ESP32 DownloadToolを選択
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" width="450px" target="_blank"></a>
+
+* Flash Download Toolを以下のように設定します  
+① SPIDownload を選択  
+② at_cert.bin の保存フォルダを指定  
+③ メモリアドレスを 0x2a000 と記入  
+④ at._key.bin の保存フォルダを指定  
+⑤ メモリアドレスを 0x2c000 と記入  
+⑥ SPIのコンフィグを図のように設定  
+⑦ COM を選択  
+⑧ BUID を 1152000 に設定  
+⑨ ESP32のRSTボタンを押す  
+⑩ START を選択
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" width="450px" target="_blank"></a>
+
+* Flash Download Toolに"FINISH"と表示されれば書込み完了です。
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_finish.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_finish.png" width="450px" target="_blank"></a>
