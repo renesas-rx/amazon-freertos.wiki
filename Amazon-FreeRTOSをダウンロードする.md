@@ -5,21 +5,21 @@
 1. [GitHub(aws)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubaws%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 1. [GitHub(renesas-rx)](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubrenesas-rx%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 
-	* RX65N Renesas Starter Kit で実験する場合は、1 からダウンロードしてください。
+	* Amazon FreeRTOS Qualification Programによる検証をパスした環境をそのまま使用したい場合は、1 からダウンロードしてください。（推奨）
 	* 最新版のAmazon FreeRTOSを使用する場合は、2 からダウンロードしてください。
 	* GR-ROSE 等で実験する場合は、3 からダウンロードしてください。
 
 --
 
-1. は量産製品搭載ソフトウェア開発向けです。Amazon FreeRTOS Qualification Programによる検証に合格したパッケージがダウンロードできます。ただし、最新版のコードや、検証に使用したRXマイコンボード以外のパッケージは含まれません。
-1. は試作品搭載ソフトウェア開発向けです。最新版のコードが含まれます。検証に使用したRXマイコンボード以外のパッケージは含まれません。
-1. は試作品搭載ソフトウェア開発向けです。最新版のコードは含まれません。検証に使用したRXマイコンボード以外のパッケージが含まれます。
+1. はAmazon FreeRTOS Qualification Programによる検証に合格したパッケージがダウンロードできます。ただし、最新版のコードや、検証に使用したRXマイコンボード以外のパッケージは含まれません。
+1. は最新版のコードが含まれます。検証に使用したRXマイコンボード以外のパッケージは含まれません。
+1. は最新版のコードは含まれません。検証に使用したRXマイコンボード以外のパッケージが含まれます。
 
-|No|対象|Amazon FreeRTOS Qualification Programによる検証|最新版|検証に使用したRXマイコンボード以外のパッケージ|
-|:-:|:-:|:-:|:-:|:-:|
-|1|量産製品|〇|×|×|
-|2|試作品|×|〇|×|
-|3|試作品|×|×|〇|
+|No|Amazon FreeRTOS Qualification Programによる検証|最新版|検証に使用したRXマイコンボード以外のパッケージ|
+|:-:|:-:|:-:|:-:|
+|1|〇|×|×|
+|2|×|〇|×|
+|3|×|×|〇|
 
 # Amazon Web Servicesからダウンロードする
 
