@@ -3,7 +3,6 @@
 * 本稿ではAmazon FreeRTOSのOTA機能を活用するために必要な情報をまとめます。
 * 2019/05/18時点でRX65N RSKを土台に開発中であり、不確実な内容を含むため、内容の取扱いはご注意ください。
 * まずはメモとして本稿を書き連ねていき、最後に整理して編集しなおす予定です。
-* 2019年6月末あたりには編集しなおしたいと考えています。
 * 以降説明では「ですます調」でなくなります。
 
 # メモを書いている人
@@ -259,7 +258,7 @@
 
 2. ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない。電子署名はOTA image signerと互換である必要がある。詳しくはAppendix I: OTA Updatesを参照。
     * ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない: OK。以下2ケースを想定。
-        * case1: Amazon Web Services を使用する際はOTA image signer互換 (RSA2048 + SHA256)
+        * case1: Amazon Web Services を使用する際はOTA image signer互換 (ECDSA + SHA256)
         * case2: Amazon Web Services を使用しない場合は独自形式 (SHA1)
             * ファームウェアの暗号化について追って実装する必要あり。
             * 最終的にはcase2もcase1と同じ方式とする。2019/05/18時点ではルネサスSHAハッシュライブラリを組み込んでいるが、最終的にはmbed TLSを流用する予定。
@@ -293,77 +292,20 @@
              * Amazon Web Servicesに繋ぐときは署名検証が推奨されているので署名検証方式とする
              * Amazon Web Servicesに繋がないときはハッシュ方式とする
                  * ひとまず実験段階ではハッシュ方式で実現しておく
-* イメージが壊れたかどうかは、署名検証かハッシュで確認できるが、署名値やハッシュ値自体が壊れるケースもある
-* 署名値やハッシュ値はフラッシュメモリなどの不揮発性メモリに保持される
-* これらの値に対してもハッシュ値を付けておき、壊れても良いようにミラーリングしておく機構を採用する
-* 実際の実装は以下の通り
-    * [電源断対策のコード](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L61)
-    * FIRMWARE_UPDATE_CONTROL_BLOCK_SUBにあるprogram_hash0とprogram_hash1がそれぞれbank0とbank1のハッシュ値の入れ物
-    * FIRMWARE_UPDATE_CONTROL_BLOCKは、FIRMWARE_UPDATE_CONTROL_BLOCK_SUBを抱えており、そのハッシュ値はhash_sha1で保持する
 
-```
-typedef struct _firmware_update_control_block_sub
-{
-    uint32_t user_program_max_cnt;
-    uint32_t lifecycle_state;
-    uint8_t program_hash0[SHA1_HASH_LENGTH_BYTE_SIZE];
-    uint8_t program_hash1[SHA1_HASH_LENGTH_BYTE_SIZE];
-}FIRMWARE_UPDATE_CONTROL_BLOCK_SUB;
-
-typedef struct _firmware_update_control_block
-{
-    FIRMWARE_UPDATE_CONTROL_BLOCK_SUB data;
-    uint8_t hash_sha1[SHA1_HASH_LENGTH_BYTE_SIZE];
-}FIRMWARE_UPDATE_CONTROL_BLOCK;
-```
-
-* FIRMWARE_UPDATE_CONTROL_BLOCKの実体を本体とミラーとで2個用意する
-
-```
-#pragma section _FIRMWARE_UPDATE_CONTROL_BLOCK
-static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data = {FIRMWARE_UPDATE_CONTROL_BLOCK_INITIAL_DATA};
-#pragma section
-
-#pragma section _FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
-static const FIRMWARE_UPDATE_CONTROL_BLOCK firmware_update_control_block_data_mirror = {FIRMWARE_UPDATE_CONTROL_BLOCK_INITIAL_DATA};
-#pragma section
-```
-
-* 壊れたかどうか検査する関数は以下
-    * [ハッシュが壊れたかどうか検査する関数](https://github.com/renesas-rx/amazon-freertos/blob/c8f932524939bdc7dc7a409c0bdcc410fbf0a278/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L496)
-* 注意事項
-    * この対策によりシステムが破損する確率を下げることは可能であるがゼロにすることはできない
-    * 実際の量産運用においては、量産時にシステムが破損する確率からシステムが破損する個体が出現する単位時間あたりの数量を推定し、以下いずれかの手法を選択することになると思われる
-        * システムが破損する個体が出現する単位時間あたりの数量が
-            * 多い場合
-                * EEPROM等外付けメモリを搭載し、そこにファームウェアをバックアップし、そこから復旧する機能をブートローダに仕込む。筐体に隠しボタンを仕込み、起動時隠しボタンが押されていたらEEPROMからファームウェアをバックアップする。
-                * 初期ファームウェアインストール時と同じ手法（USBメモリ経由等）で、そこから復旧する機能をブートローダに仕込む。筐体に隠しボタンを仕込み、起動時隠しボタンが押されていたら初期ファームウェアインストール時と同じ手法でファームウェアをバックアップする。
-            * 少ない場合
-                * サポートセンタに筐体を戻し、サポートセンタでエンジニアが復旧対応する
 ## データフラッシュを用いたシステム上定数データのハンドリング
 ### メモリマップ
 ```
                                                                              (section name)
-+---------------------+---------------------------------------+ 0x00100000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK
-|  const data of      | bootloader const data                 |   <4KB>    | 
-|  boot loader        +---------------------------------------+ 0x00101000 + C_FIRMWARE_UPDATE_CONTROL_BLOCK_MIRROR
-|                     | bootloader const data mirror          |   <4KB>    | 
-+---------------------+---------------------------------------+ 0x00102000 + C_PKCS11_STORAGE
++---------------------+---------------------------------------+ 0x00100000 + C_PKCS11_STORAGE
 |                     | Amazon FreeRTOS PKCS const data       |   <8KB>    | 
-|  const data of      +---------------------------------------+ 0x00104000 + C_PKCS11_STORAGE_MIRROR
+|  const data of      +---------------------------------------+ 0x00102000 + C_PKCS11_STORAGE_MIRROR
 |  user application   | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
-|                     +---------------------------------------+ 0x00106000 + 
-|                     | free area for user application        |   <8KB>    | 
+|                     +---------------------------------------+ 0x00104000 + 
+|                     | free area for user application        |   <16KB>   | 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
-### [boot loaderのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/src/boot_loader.c#L82)
-```
-typedef struct _firmware_update_control_block
-{
-    FIRMWARE_UPDATE_CONTROL_BLOCK_SUB data;
-    uint8_t hash_sha1[SHA1_HASH_LENGTH_BYTE_SIZE];
-}FIRMWARE_UPDATE_CONTROL_BLOCK;
-```
+
 ### [user applicationのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
 ```
 typedef struct _PKCS_CONTROL_BLOCK
@@ -372,26 +314,6 @@ typedef struct _PKCS_CONTROL_BLOCK
     uint8_t hash_sha256[PKCS_SHA256_LENGTH];
 } PKCS_CONTROL_BLOCK;
 ```
-### データフラッシュ周りの課題など雑多な情報
-* ユーザアプリ側もデータフラッシュを使用する
-* AWS接続のcredentialがAmazon FreeRTOSにより不揮発性メモリに保持するようシステム稼働中に[マイコン依存部](https://github.com/renesas-rx/amazon-freertos/blob/master/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c)に指示がくるのでそこでマイコンはデータフラッシュに保持できなければならない
-* こちらも書き込み中電源断等で内容が壊れる可能性があるので、自動復旧機構をつけておく
-* bootloader側のSHAはSHA1だが、user application側はSHA256。bootloader側はそのうちSHA256に直す
-* また、SHAだけでのイメージ検証はAWS非使用時を想定したものであり、AWS利用時はRSA2048/SHA256の署名検証とする。
-    * RSAは輸出規制対象。mbed TLSを改造なしで流用すること（公知の技術）で動作可能なコードを公開可能な予定
-* データフラッシュ512ブロック(x64バイト)とコードフラッシュ32ブロック(×32KB)を書き込む時間が同じくらいなのは何故？
-    * 1ブロックあたりの書込み時間はデータフラッシュの方が遥かに短いはず
-    * データフラッシュを書き込むときにブロッキングで書いてるから、ブロック中に無駄な待ち時間が発生しているのではないか？
-    * 少し性能測定してみて、方針決める。
-        * データフラッシュ書き込みもノンブロッキングで書いてみるのがよいか。
-        * データフラッシュ書き込み部分も含めて、ブートローダは全般ブロッキングコールで実装している
-            * 最終品では、すべての処理をノンブロッキングとする予定
-
-### user application から bootloader側で保持するハッシュ値の書換方法
-* OTAでファームウェアをダウンロードして来たらイメージ全体(0xFFE00000-0xFFEC0000)のSHA1の値を求めて、boot loaderのデータ構造体のprogram_hash0かprogram_hash1のどちらかに書いてlifecycle_stateにLIFECYCLE_STATE_UPDATINGを書き込んでバンクスワップ＆リセット
-* program_hash0かprogram_hash1のどちらに書くかは、それまでに何度バンクスワップしているかに依存するため、program_hash0かprogram_hash1に書く前にどちらに書くべきか調べる必要がある
-* execute areaのuser application全域のSHA1値を求めて、program_hash0かprogram_hash1のうち合致しない方が古いファームウェアのハッシュ値である。そちらは上書きして消して構わない。
-* うまくハッシュ値をboot loaderのデータ構造体に保存できれば、リセット後にboot loaderが最終調整して新しいファームウェアで起動してくるはず
 
 # ダウンロードデータフォーマット
 * MOTファイルはデバイスに書き込む為の実データ以外のデータ（SHAハッシュ値など）を保持する機構がない
@@ -399,36 +321,65 @@ typedef struct _PKCS_CONTROL_BLOCK
 * ファームウェアアップデート時にファームウェアに対してSHAハッシュ値や署名値を持たせることは常套手段であるが組み込みシステム用のデータフォーマットに適切なものがないため、デファクトスタンダードが定まるか規格がなにか良いのが出てくるまで独自形式(.rsu(renesas secure update))を規定しそれを使用する
 * 以下のようなフォーマットとする。
 ```
-sha1 FpndfNBws7duMAk9ehXPsxl82ks=
-upconst 102000 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102010 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102020 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102030 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102040 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102050 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102060 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102070 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102080 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 102090 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1020a0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1020b0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1020c0 AAAAAAAAAAAAAAAAAAAAAA==
-upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
+----------------------------------------------------------------------------------------------------
+output *.rsu
+reference: https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/microchip-bootloader.html
+----------------------------------------------------------------------------------------------------
+offset              component           contents name               length(byte)    OTA Image(Signed area)
+0x00000000          Header              Magic Code                  7
+0x00000007                              Image Flags                 1
+0x00000008          Signature           Firmware Verification Type  32
+0x00000028                              Signature size              4
+0x0000002c                              Signature                   256
+0x0000012c          Option              Dataflash Flag              4
+0x00000130                              Dataflash Start Address     4
+0x00000134                              Dataflash End Address       4
+0x00000138                              Resereved(0x00)             200
+0x00000200          Descriptor          Sequence Number             4               ---
+0x00000204                              Start Address               4                |
+0x00000208                              End Address                 4                |
+0x0000020c                              Execution Address           4                |
+0x00000210                              Hardware ID                 4                |
+0x00000214                              Resereved(0x00)             236              |
+0x00000300          Application Binary                              N               --- <- provided as mot file
+0x00000300 + N      Dataflash Binary                                M                   <- provided as mot file
+----------------------------------------------------------------------------------------------------
+Magic Code              : Renesas
+Image Flags             : 0xff アプリケーションイメージは新しく、決して実行されません。
+                        　0xfe アプリケーションイメージにテスト実行のためのマークが付けられます。
+                          0xfc アプリケーションイメージが有効とマークされ、コミットされます。
+                          0xf8 アプリケーションイメージは無効とマークされています。
+Firmware Verification Type
+                        : ファームウェア検証方式を指定するための識別子です。
+                          例: sig-sha256-ecdsa
+Signature/MAC/Hash size : ファームウェア検証に用いる署名値やMAC値やハッシュ値などのデータサイズです。
+Signature/MAC/Hash      : ファームウェア検証に用いる署名値やMAC値やハッシュ値です。
+Sequence Number         : シーケンス番号は、新しい OTA イメージを構築する前に増加させる必要があります。
+                        　Renesas Secure Flash Programmerにてユーザが指定可能です。
+                          ブートローダーは、この番号を使用してブートするイメージを決定します。
+                          有効な値の範囲は 1～ 4294967295‬ です。 
+Start Address           : デバイス上のOTA Imageの開始アドレスです。
+                          Renesas Secure Flash Programmerが自動的に設定するため、ユーザ指定は不要です。
+End Address             : イメージトレーラーを除く、デバイス上のOTA Imageの終了アドレスです。
+                          Renesas Secure Flash Programmerが自動的に設定するため、ユーザ指定は不要です。
+Hardware ID             : OTA Imageが正しいプラットフォーム用に構築されているかどうかを検証するために
+                          ブートローダーによって使用される一意のハードウェア ID です。
+                          例: 0x00000001    MCUROM_RX65N_2M_SB_64KB
 ```
-* 1行1コマンド(必ず改行が最後にくる)で16バイト分固定なのでマイコン側で分解しやすい
-* 「コマンド+アドレス+実データのbase64エンコード」でASCIIコードのみのフォーマット
-* コマンドは好きに拡張可能
 * [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
     * Visual Studio (C#) でデバッグ可能
     * 「MOTファイル変換ツール」と呼称
+
 ## MOTファイル変換ツール使用方法
 1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
 1. "Firm Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
-1. Encrypt User Program のチェックを外す
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
+1. Select Firmware Verification Type で "hash-sha1-standalone"を選ぶ (他は未実装。順次対応を増やす予定)
+1. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
+1. Cut off Data Flashのチェックを外す：ブートローダのみインストールされている状態にユーザアプリケーションをインストールする場合
+1. Cut off Data Flashのチェックを入れる：ユーザアプリケーションを既にインストール済みのシステムにおいてAmazon FreeRTOS OTA経由でユーザアプリケーションをアップデートする場合
 1. User Program File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
-
 
 # 実機動作確認方法
 ## 手順まとめ
@@ -457,12 +408,9 @@ upconst 1020d0 AAAAAAAAAAAAAAAAAAAAAA==
 -------------------------------------------------
 RX65N secure boot program
 -------------------------------------------------
-Checking data flash...
-data flash(main) hash check...OK
-data flash(mirror) hash check...OK
-OK
 Checking flash ROM status.
-status = LIFECYCLE_STATE_BLANK
+bank 0 status = 0xff [LIFECYCLE_STATE_BLANK]
+bank 1 status = 0xff [LIFECYCLE_STATE_BLANK]
 bank info = 1. (start bank = 0)
 start installing user program.
 erase bank1 secure boot mirror area...OK
