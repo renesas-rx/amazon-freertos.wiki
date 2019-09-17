@@ -427,7 +427,7 @@ copy secure boot from bank0 to bank1...OK
 ========== install user program phase ==========
 insert USB memory includes "userprog.rsu"
 ```
-11. USBメモリをRX65N RSKのUSB0_1に挿しこむ
+12. USBメモリをRX65N RSKのUSB0_1に挿しこむ
 1. user_application のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
 1. user_applicationにcredential情報が入ってないので、AWS接続に失敗する
