@@ -409,6 +409,10 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
 1. e2 studio でboot_loaderプロジェクトを実行する
 1. ターミナルソフトに以下のようなメッセージが出ることを確認
+1. LIFECYCLE_STATE_BLANK が LIFECYCLE_STATE_UNKNOWNになる場合は、デバッガでファームウェアをダウンロードするときの設定を見直すこと
+    * e2 studioのデフォルトはコードフラッシュ上書き設定になっているため、何か書き込み済みのチップで実験するとLIFECYCLE_STATE_UNKNOWNになる。
+    * e2 studioの場合、以下手順でチップ全消去してからダウンロード設定となる。(デフォルトだと単なる上書きなので注意)
+        * 「プロジェクト・エクスプローラー」⇒「プロジェクト上で右クリック」⇒「デバッグ」⇒「デバッグの構成」⇒「Renesas GDB Hardware Debugging」にある「boot_loader HardwareDebug」⇒「Debugger」⇒「デバッグ・ツール設定」⇒「内部フラッシュメモリーの上書き」の右端のボタン⇒「すべて選択解除」（これで消去してから上書きになる）
 ```
 -------------------------------------------------
 RX65N secure boot program
