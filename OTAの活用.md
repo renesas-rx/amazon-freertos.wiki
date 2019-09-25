@@ -123,7 +123,8 @@
 1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
-1. FAWとFSPRによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。
+1. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
+FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
 1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 1. initial firmwareがtemporary areaにnext firmwareを書き込む
 1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
@@ -195,7 +196,8 @@
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
-8. FAWとFSPRによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。
+8. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
+FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
 9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 10. initial firmwareがtemporary areaにnext firmwareを書き込む
 ```
