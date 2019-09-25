@@ -243,8 +243,8 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 1. ブートローダは不揮発性メモリに格納され、上書きできてはいけない
     * 不揮発性メモリに格納される：OK
     * 上書きできてはいけない：OK。
-        * 0xFFEC0000-0xFFFFFFFF を Flash Access Window でセルフプログラミング禁止にしておけば良い
-        * さらに、Flash Access Window レジスタの書き換えを禁止する、FSPR (アクセスウィンドウプロテクトビット)をセットすれば buffer 以外が書き換え禁止になる。
+        * 0xFFEC0000-0xFFFFFFFF を Flash Access Window(FAW) でセルフプログラミング禁止にしておけば良い
+        * さらに、FAW レジスタの書き換えを禁止する、FSPR (アクセスウィンドウプロテクトビット)をセットすれば buffer 以外が書き換え禁止になる。
         * この設定を行うと、そのチップはブランク状態に戻せなくなるので要注意
 
 ```
