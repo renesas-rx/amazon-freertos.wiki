@@ -399,7 +399,6 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
     * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
     * [MOTファイル変換ツールの使用方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#mot%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%A4%89%E6%8F%9B%E3%83%84%E3%83%BC%E3%83%AB%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
-1. userprog.rsu をUSBメモリのルートにコピー
 1. RX65N RSKのG1CUSB端子とPCを繋ぎ、PCでCOMポートを開きターミナルソフト起動
     * ボーレート: 115200 bps
     * データ: 8bit
@@ -407,7 +406,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * ストップ: 1bit
     * フロー制御: none
     * 改行コード: CRLF
-1. RX65N RSKのJ7を1-2ショート、J16を2-3ショートとする。（USBホスト設定）
+1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だとバイナリファイル転送がうまくいかない現象が有る）
 1. RX65N RSKにACアダプタで給電する
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
 1. e2 studio でboot_loaderプロジェクトを実行する
@@ -430,8 +429,9 @@ copy secure boot from bank0 to bank1...OK
 ========== install user program phase ==========
 insert USB memory includes "userprog.rsu"
 ```
-12. USBメモリをRX65N RSKのUSB0_1に挿しこむ
-1. user_application のインストールが始まる
+11. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
+1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
+1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
 1. user_applicationにcredential情報が入ってないので、AWS接続に失敗する
 1. AWS関連のセットアップは以下参照
