@@ -392,6 +392,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
+    * boot_loader は [boot_loader type2 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2)
     * user_application は [OTA type4 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/user_application/ota/type4)
 1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用(デフォルト)からブートローダから起動する用に変更する
     * デバッグ用(デフォルト): 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
