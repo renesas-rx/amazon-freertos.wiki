@@ -388,6 +388,22 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. User Program File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 
+# OTAジョブの作成
+    * AWS上で以下参考にOTAに関するIAMロールや、OTAジョブ生成を行う
+        * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
+    * RX65Nマイコン固有の設定情報：
+        * AWSサービス⇒IoT Core⇒管理⇒ジョブ⇒作成⇒OTA更新ジョブの作成⇒更新するデバイスの選択⇒次へ
+        * ★ここまではAWSのドキュメントと同じ★
+        *「カスタムの署名済みファームウェアイメージを使用します」を選択
+        * 「S3 のファームウェアイメージを選択またはアップロードします」を選択し、userprog.rsuを選択
+        * 「元のハッシュアルゴリズム」でSHA-1を選択
+        * 「元の暗号化アルゴリズム」でRSAを選択
+        * 「ここに PEM 形式の署名を貼り付けます。」に「aaa」等と入力
+            * （内容不問：userprog.rsu内にデータ検証用のデータがパッキングされているため）
+        * 「デバイスのコード署名証明書のパス名」に「aaa」等と入力（内容不問）
+        * 「デバイスのファームウェアイメージのパス名」に「aaa」等と入力（内容不問）
+        * 「OTA 更新ジョブの IAM ロール」を選択　⇒「ID」に任意の文字列を入れる（内容不問）
+
 # 実機動作確認方法
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
@@ -438,4 +454,12 @@ insert USB memory includes "userprog.rsu"
 1. AWS関連のセットアップは以下参照
     * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
-1. Amazon FreeRTOS OTAを含めた全体の動作は現在設計中。近日公開予定。
+1. バージョンデータ値を増加させる。(0.9.2 -> 0.9.3等)
+    * \demos\common\include\aws_application_version.h
+1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
+1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
+    * OTAジョブの作成、S3の設定については、「OTAジョブの作成」の項目を参照
+1. boot_loader 経由でaws_demosを実行するとaws_demos 上のOTAエージェントがS3上のuserprog.rsuを検出し、RX65Nのファームウェアが書き変わり、自動的にリブートしてファームアップデートが完了。
+1. AWS画面上のOTAのジョブも「成功」表記に変わる
+
+
