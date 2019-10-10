@@ -393,8 +393,8 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
 * RX65Nマイコン固有の設定情報：
     * AWSサービス⇒IoT Core⇒管理⇒ジョブ⇒作成⇒OTA更新ジョブの作成⇒更新するデバイスの選択⇒次へ
-        * ★ここまではAWSのドキュメントと同じ★
-    *「カスタムの署名済みファームウェアイメージを使用します」を選択
+        * ここまではAWSのドキュメントと同じ
+    * 「カスタムの署名済みファームウェアイメージを使用します」を選択
     * 「S3 のファームウェアイメージを選択またはアップロードします」を選択し、userprog.rsuを選択
     * 「元のハッシュアルゴリズム」でSHA-1を選択
     * 「元の暗号化アルゴリズム」でRSAを選択
