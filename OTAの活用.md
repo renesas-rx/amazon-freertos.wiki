@@ -403,6 +403,8 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * 「OTA 更新ジョブの IAM ロール」を選択　⇒「ID」に任意の文字列を入れる（内容不問）
 
 # 実機動作確認方法
+## 確実に動くビルド
+* https://github.com/renesas-rx/amazon-freertos/commit/f64e9989b1a5f3152ef3c7d0dd0be0108d48daa5
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
