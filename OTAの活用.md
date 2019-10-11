@@ -482,7 +482,9 @@ insert USB memory includes "userprog.rsu"
         * AWSとマイコン間のレイテンシが良い=20ms程度と仮定
             * TCPウィンドウウィングメカニズムを使わない場合、1パケット1500バイト程度に対しACKが戻ってきて送信完了と見做されるまでレイテンシ分(=20ms)の時間がかかる。つまり1秒間に1500バイト×50=75000バイト転送可能。1MBの転送に13.3秒かかる。
                 * 実際はこの限りではなく、多くのTCP/IP実装体は、「2個パケット受信を待ってからACKを返信する」という推奨ルールにより1個パケット受信したからといって即座にACKを返信するとは限らない。Windowsの場合1個だけパケットを受け取ったときは200msのタイムアウト時間を待ってACKを返信する。従って、TCP/IPの送信側は最低限2個パケットをACKを待たず送信できるよう、TCP送信ウィンドウは2個分の3000バイト用意しておくのがセオリーとなる。([FreeRTOS+TCPもデフォルト3000](https://github.com/renesas-rx/amazon-freertos/blob/3d9d11573132f6dc9b8742b0d7d2ab82ab4ab0af/demos/renesas/rx65n-rsk/common/config_files/FreeRTOSIPConfig.h#L284))
+                * TCPウィンドウウィングメカニズムを使わない場合、上述のタイムアウト時間200msが1パケット送受信毎に発生する上、この200msという時間も実装体によってまちまちである。概ね200ms程度の時間を待つため、TCPウィンドウイングメカニズムを使わない場合は転送速度が著しく遅くなることを考慮に入れたい。
             * TCPウィンドウウィングメカニズムを使う場合、送信元(AWS)は送信先(マイコン)のTCP受信ウィンドウに空きが存在する限りACKを待たずに連続パケットを送信する。マイコン側でTCP受信ウィンドウを10個持つ場合(1500×10で15KBのRAMを割り当てる)、1パケット1500バイト程度×10個に対しACKが戻ってきて送信完了と見做されるまでレイテンシ分(=20ms)の時間かかる。つまり1秒間に1500バイト×50×10=750000バイト転送可能。1MBの転送に1.33秒かかる。
+        * [TCPウィンドウイングのON/OFFを決めるFreeRTOS+TCPの設定値](https://github.com/renesas-rx/amazon-freertos/blob/3d9d11573132f6dc9b8742b0d7d2ab82ab4ab0af/demos/renesas/rx65n-rsk/common/config_files/FreeRTOSIPConfig.h#L222)
 
 # 通信性能に関する考察
 * [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas-rx/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
