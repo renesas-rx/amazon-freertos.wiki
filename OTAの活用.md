@@ -411,7 +411,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * boot_loader は [boot_loader type2 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2)
     * user_application は [OTA type4 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/user_application/ota/type4)
 1. user_applicationプロジェクトのaws_demo_runner.c を以下のように変更
-変更前
+* 変更前: vStartMQTTEchoDemo()が有効になっている
 ```
 /* Demo declarations. */
 /* extern void vStartDeviceDefenderDemo( void ); */
@@ -427,7 +427,7 @@ void DEMO_RUNNER_RunDemos( void )
      vStartMQTTEchoDemo();
     /*vStartOTAUpdateDemoTask();*/
 ```
-変更後
+* 変更後: vStartOTAUpdateDemoTask()が有効になっている
 ```
 /* Demo declarations. */
 /* extern void vStartDeviceDefenderDemo( void ); */
