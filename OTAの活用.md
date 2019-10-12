@@ -410,7 +410,40 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
     * boot_loader は [boot_loader type2 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2)
     * user_application は [OTA type4 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/user_application/ota/type4)
-1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更する
+1. user_applicationプロジェクトのaws_demo_runner.c を以下のように変更
+変更前
+```
+/* Demo declarations. */
+/* extern void vStartDeviceDefenderDemo( void ); */
+/* extern void vStartGreenGrassDiscoveryTask( void ); */
+extern void vStartMQTTEchoDemo( void );
+/* extern void vStartOTAUpdateDemoTask( void );*/
+：
+：
+void DEMO_RUNNER_RunDemos( void )
+{
+    /* vStartDeviceDefenderDemo(); */
+    /* vStartGreenGrassDiscoveryTask(); */
+     vStartMQTTEchoDemo();
+    /*vStartOTAUpdateDemoTask();*/
+```
+変更後
+```
+/* Demo declarations. */
+/* extern void vStartDeviceDefenderDemo( void ); */
+/* extern void vStartGreenGrassDiscoveryTask( void ); */
+/* extern void vStartMQTTEchoDemo( void ); */
+extern void vStartOTAUpdateDemoTask( void );
+：
+：
+void DEMO_RUNNER_RunDemos( void )
+{
+    /* vStartDeviceDefenderDemo(); */
+    /* vStartGreenGrassDiscoveryTask(); */
+    /* vStartMQTTEchoDemo(); */
+    vStartOTAUpdateDemoTask();
+```
+3. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更する
     * デバッグ用: 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
         * OTA用のプロジェクトは、この設定不要。「ブートローダから起動する用」に設定済み
