@@ -11,7 +11,7 @@
 * システム起動時に以下機能を提供するもの
     1. システムのファームウェアが破損していないかをチェックする機構
     1. システムのファームウェアが破損していた場合それを自動的に復旧する機構
-    1. システムのファームウェアが正しい状態であることを確認し、選択的にシステムのファームウェアを起動する機構
+    1. システムのファームウェアが正しい状態であることを確認し、選択的にシステムのファームウェアをロードし起動する機構
 
 * Amazon FreeRTOS Qualification Developer Guideにブートローダが備えるべき要件がまとめられている
     * [Amazon FreeRTOS Qualification Developer Guide Bootloader要件](https://github.com/aws/amazon-freertos/blob/master/tests/Amazon%20FreeRTOS%20Qualification%20Developer%20Guide.pdf)
