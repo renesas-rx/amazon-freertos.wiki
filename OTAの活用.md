@@ -387,7 +387,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. Cut off Data Flashのチェックを外す：ブートローダのみインストールされている状態にユーザアプリケーションをインストールする場合
 1. Cut off Data Flashのチェックを入れる：ユーザアプリケーションを既にインストール済みのシステムにおいてAmazon FreeRTOS OTA経由でユーザアプリケーションをアップデートする場合
 1. User Program グループの Private Key Path が入力可能な場合、OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
-    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8/_edit#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
+    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
 9. User Program グループの AES MAC Key が入力可能な場合、16バイトのHEX文字列を32文字分入力する
 1. User Program グループの File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
