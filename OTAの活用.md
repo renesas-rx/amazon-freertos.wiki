@@ -405,6 +405,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 　writing EC key
 ```
 * <楕円曲線暗号(パラメータはsecp256r1)の公開鍵を抽出>
+```
 　$ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
 　read EC key
 　writing EC key
