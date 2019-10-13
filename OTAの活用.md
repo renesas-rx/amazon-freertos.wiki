@@ -484,7 +484,7 @@ void DEMO_RUNNER_RunDemos( void )
 3. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
     * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
-1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更する
+1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更し、再ビルド
     * デバッグ用: 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
         * OTA用のプロジェクトは、この設定不要。「ブートローダから起動する用」に設定済み
@@ -526,7 +526,7 @@ insert USB memory includes "userprog.rsu"
 1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
 1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
-1. バージョンデータ値を増加させる。(0.9.2 -> 0.9.3等)
+1. バージョンデータ値を増加させ(0.9.2 -> 0.9.3等)、再ビルド
     * [aws_application_version.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_application_version.h)
 1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
