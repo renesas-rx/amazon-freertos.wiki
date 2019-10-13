@@ -519,7 +519,7 @@ copy secure boot from bank0 to bank1...OK
 ========== install user program phase ==========
 insert USB memory includes "userprog.rsu"
 ```
-11. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
+12. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
 1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
 1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
