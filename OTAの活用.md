@@ -441,7 +441,6 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 ## 動作確認済のボード
 * RX65N RSK (Ether)
 * RX65N GR-ROSE (Ether)
-
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
