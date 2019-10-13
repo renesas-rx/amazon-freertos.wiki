@@ -481,7 +481,10 @@ void DEMO_RUNNER_RunDemos( void )
     /* vStartMQTTEchoDemo(); */
     vStartOTAUpdateDemoTask();
 ```
-3. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更する
+3. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
+    * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
+    * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
+1. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更する
     * デバッグ用: 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
         * OTA用のプロジェクトは、この設定不要。「ブートローダから起動する用」に設定済み
@@ -519,16 +522,12 @@ copy secure boot from bank0 to bank1...OK
 ========== install user program phase ==========
 insert USB memory includes "userprog.rsu"
 ```
-12. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
+13. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
 1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
 1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
-1. user_applicationにcredential情報が入ってないので、AWS接続に失敗する
-1. AWS関連のセットアップは以下参照
-    * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
-    * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
 1. バージョンデータ値を増加させる。(0.9.2 -> 0.9.3等)
-    * \demos\common\include\aws_application_version.h
+    * [aws_application_version.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_application_version.h)
 1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
     * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
