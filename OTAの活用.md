@@ -260,7 +260,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 2. ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない。電子署名はOTA image signerと互換である必要がある。詳しくはAppendix I: OTA Updatesを参照。
     * ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない: OK。以下2ケースを想定。
         * case1: Amazon Web Services を使用する際はOTA image signer互換 (ECDSA + SHA256)
-        * case2: Amazon Web Services を使用しない場合は独自形式 (SHA1)
+        * case2: Amazon Web Services を使用しない場合は独自形式 (SHA256)
             * ファームウェアの暗号化について追って実装する必要あり。
             * 最終的にはcase2もcase1と同じ方式とする。2019/05/18時点ではルネサスSHAハッシュライブラリを組み込んでいるが、最終的にはmbed TLSを流用する予定。
 1. ブートローダは直前にインストールされていたアプリケーションにロールバックできてはいけない
@@ -379,12 +379,45 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
 1. "Firm Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
-1. Select Firmware Verification Type で "hash-sha1-standalone"を選ぶ (他は未実装。順次対応を増やす予定)
-1. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
+1. Select Firmware Verification Type で 以下のいずれかを選ぶ (他は未実装。順次対応を増やす予定)
+* "hash-sha256"
+* "sig-sha256-ecdsa"
+5. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
 1. Cut off Data Flashのチェックを外す：ブートローダのみインストールされている状態にユーザアプリケーションをインストールする場合
 1. Cut off Data Flashのチェックを入れる：ユーザアプリケーションを既にインストール済みのシステムにおいてAmazon FreeRTOS OTA経由でユーザアプリケーションをアップデートする場合
-1. User Program File Path にユーザアプリケーションのMOTファイルを指定する。
+1. User Program グループの Private Key Path が入力可能な場合、OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
+* 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8/_edit#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
+9. User Program グループの AES MAC Key が入力可能な場合、16バイトのHEX文字列を32文字分入力する
+1. User Program グループの File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
+1. Generateボタンを押して userprog.rsu を出力する
+
+# OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法
+* <楕円曲線暗号(パラメータはsecp256r1)の鍵ペアを生成>
+```
+　$ openssl ecparam -genkey -name secp256r1 -out secp256r1.keypair
+　using curve name prime256v1 instead of secp256r1
+```
+* <楕円曲線暗号(パラメータはsecp256r1)の秘密鍵を抽出>
+```
+　$ openssl ec -in secp256r1.keypair -outform PEM -out secp256r1.privatekey
+　read EC key
+　writing EC key
+```
+* <楕円曲線暗号(パラメータはsecp256r1)の公開鍵を抽出>
+　$ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
+　read EC key
+　writing EC key
+```
+* <test.rsuに先にOpenSSLで作った秘密鍵で署名を付ける>
+```
+　$ openssl dgst -sha256 -sign secp256r1.privatekey test.rsu > signature.dat
+```
+* <OpenSSL作った公開鍵で検証>
+```
+　$ openssl dgst -sha256 -verify secp256r1.publickey -signature signature.dat test.rsu
+　Verified OK
+```
 
 # OTAジョブの作成
 * AWS上で以下参考にOTAに関するIAMロールや、OTAジョブ生成を行う
