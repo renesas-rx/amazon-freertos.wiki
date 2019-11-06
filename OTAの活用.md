@@ -460,7 +460,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 * Bootloader type: Initial firmware load from
 1. USB filesystem
 1. SCI-UART
-* Application OTA type: Firmware update data from
+* Application OTA type: Firmware update data temporary buffer onto
 1. USB filesystem
 1. QSPI serial flash
 1. Internal Flash ROM (text data format) -> discarded
