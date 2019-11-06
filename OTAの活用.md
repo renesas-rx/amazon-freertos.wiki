@@ -456,6 +456,16 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 ## 動作確認済のボード
 * RX65N RSK (Ether)
 * RX65N GR-ROSE (Ether)
+## ブートローダとアプリのOTAタイプのまとめ
+* Bootloader type: Initial firmware load from
+1. USB filesystem
+1. SCI-UART
+* Application OTA type: Firmware update data from
+1. USB filesystem
+1. QSPI serial flash
+1. Internal Flash ROM (text data format) -> discarded
+1. Internal Flash ROM (binary data format) -> recommended
+
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
     * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
