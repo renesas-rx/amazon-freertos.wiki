@@ -442,6 +442,13 @@ to be sent with your certificate request
 A challenge password []:
 An optional company name []:
 ```
+* <CA証明書を使用して鍵ペアの証明書を作成>
+```
+$ openssl x509 -req -sha256 -days 3650 -in secp256r1.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out secp256r1.crt
+Signature ok
+subject=/C=JP/ST=Tokyo/L=Kodaira/O=Renesas Electronics/OU=Software Development Division/CN=Ishiguro/emailAddress=hiroki.ishiguro.fv@renesas.com
+Getting CA Private Key
+```
 * <楕円曲線暗号(パラメータはsecp256r1)の秘密鍵を抽出>
 ```
 $ openssl ec -in secp256r1.keypair -outform PEM -out secp256r1.privatekey
