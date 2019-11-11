@@ -394,10 +394,30 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. Generateボタンを押して userprog.rsu を出力する
 
 # OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法
+* <CA証明書の作成>
+```
+$ openssl ecparam -genkey -name secp256r1 -out ca.key
+using curve name prime256v1 instead of secp256r1
+$ openssl req -x509 -sha256 -new  -nodes -key ca.key -days 3650 -out ca.crt
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:JP
+State or Province Name (full name) [Some-State]:Tokyo
+Locality Name (eg, city) []:Kodaira
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Renesas Electronics
+Organizational Unit Name (eg, section) []:Software Development Division
+Common Name (e.g. server FQDN or YOUR name) []:Ishiguro
+Email Address []:hiroki.ishiguro.fv@renesas.com
+```
 * <楕円曲線暗号(パラメータはsecp256r1)の鍵ペアを生成>
 ```
-　$ openssl ecparam -genkey -name secp256r1 -out secp256r1.keypair
-　using curve name prime256v1 instead of secp256r1
+$ openssl ecparam -genkey -name secp256r1 -out secp256r1.keypair
+using curve name prime256v1 instead of secp256r1
 ```
 * <鍵ペアの証明書を作成>
 ```
@@ -424,24 +444,24 @@ An optional company name []:
 ```
 * <楕円曲線暗号(パラメータはsecp256r1)の秘密鍵を抽出>
 ```
-　$ openssl ec -in secp256r1.keypair -outform PEM -out secp256r1.privatekey
-　read EC key
-　writing EC key
+$ openssl ec -in secp256r1.keypair -outform PEM -out secp256r1.privatekey
+read EC key
+writing EC key
 ```
 * <楕円曲線暗号(パラメータはsecp256r1)の公開鍵を抽出>
 ```
-　$ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
-　read EC key
-　writing EC key
+$ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
+read EC key
+writing EC key
 ```
 * <test.rsuに先にOpenSSLで作った秘密鍵で署名を付ける>
 ```
-　$ openssl dgst -sha256 -sign secp256r1.privatekey test.rsu > signature.dat
+$ openssl dgst -sha256 -sign secp256r1.privatekey test.rsu > signature.dat
 ```
 * <OpenSSL作った公開鍵で検証>
 ```
-　$ openssl dgst -sha256 -verify secp256r1.publickey -signature signature.dat test.rsu
-　Verified OK
+$ openssl dgst -sha256 -verify secp256r1.publickey -signature signature.dat test.rsu
+Verified OK
 ```
 
 # OTAジョブの作成
