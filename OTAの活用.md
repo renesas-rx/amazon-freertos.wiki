@@ -399,6 +399,29 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 　$ openssl ecparam -genkey -name secp256r1 -out secp256r1.keypair
 　using curve name prime256v1 instead of secp256r1
 ```
+* <鍵ペアの証明書を作成>
+```
+$ openssl req -new -sha256 -key secp256r1.keypair > secp256r1.csr
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:JP
+State or Province Name (full name) [Some-State]:Tokyo
+Locality Name (eg, city) []:Kodaira
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Renesas Electronics
+Organizational Unit Name (eg, section) []:Software Development Division
+Common Name (e.g. server FQDN or YOUR name) []:Ishiguro
+Email Address []:hiroki.ishiguro.fv@renesas.com
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:
+An optional company name []:
+```
 * <楕円曲線暗号(パラメータはsecp256r1)の秘密鍵を抽出>
 ```
 　$ openssl ec -in secp256r1.keypair -outform PEM -out secp256r1.privatekey
