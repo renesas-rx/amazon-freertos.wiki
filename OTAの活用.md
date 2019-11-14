@@ -79,23 +79,19 @@
     * ブートローダは新しいOTAイメージに対しセルフテストを行えなければならない: OK
     * このセルフテストが失敗するならば、ブートローダは直前の正常なイメージにロールバックできなければならない: OK
     * もしセルフテストに成功するならば、ブートローダは直前の正常なイメージを削除し、新しいOTAイメージを正常なイメージと認識するようマークすることができる: OK
-    * セルフテストでOTA動作を確認しないと、ファームウェアの更新はできたがOTA機能が正しく動かない＝以降アップデート不可、という状態を作り込んでしまう可能性がある。従って、ファームウェアのライフサイクル状態として以下のように追加する。TESTING状態が終了するとシステムはセルフリセットする。
-        * 変更前：
+    * セルフテストでOTA動作を確認しないと、ファームウェアの更新はできたがOTA機能が正しく動かない＝以降アップデート不可、という状態を作り込んでしまう可能性がある。従って、ブートローダはTESTING状態を確認した後、いったんユーザアプリに制御を渡し、ユーザアプリ側のAmazon FreeRTOS OTAライブラリ内のOTA Taskによってセルフテストが実行され、そこでOKになったらようやく状態がVALIDになる恰好となる。
+    * 通しの状態遷移は以下の通り
+        * VALID状態でOTA動作、新ファームウェアのライフサイクルはTESTING、この状態でセルフリセットしブートローダに制御を渡す
+        * TESTING状態でファームウェア正当性確認を行い、ユーザアプリに制御を渡す
+        * TESTING状態でユーザアプリはAmazon FreeRTOS OTAライブラリを起動するとOTAライブラリが自動的にセルフテストを行う
+        * セルフテストを行って成功すればそこで状態をVALIDに変更し、この状態でセルフリセットしブートローダに制御を渡す
+        * VALID状態でファームウェア正当性確認を行い、ユーザアプリに制御を渡す(最初に戻る)
 ```
 #define LIFECYCLE_STATE_BLANK		(0xff)
 #define LIFECYCLE_STATE_TESTING		(0xfe)
 #define LIFECYCLE_STATE_VALID		(0xfc)
 #define LIFECYCLE_STATE_INVALID		(0xf8)
 ```
-        * 変更後：
-```
-#define LIFECYCLE_STATE_BLANK					(0xff)
-#define LIFECYCLE_STATE_FIRMWARE_INTEGRITY_TESTING		(0xfe)
-#define LIFECYCLE_STATE_FIRMWARE_UPDATE_FUNCTION_TESTING	(0xfc)
-#define LIFECYCLE_STATE_VALID					(0xf8)
-#define LIFECYCLE_STATE_INVALID					(0xf0)
-```
-
 ## RX65Nでの実装方針(前提条件おさらい)
 ### フラッシュメモリの仕様おさらい
 * RX65N世代以降は、フラッシュメモリのコードフラッシュ領域はデュアルバンク機構を備えており、物理メモリ量2MB(max)を2分割できる
