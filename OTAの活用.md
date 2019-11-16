@@ -62,7 +62,6 @@
         * case1: Amazon Web Services を使用する際はOTA image signer互換 (ECDSA + SHA256)
         * case2: Amazon Web Services を使用しない場合は独自形式 (SHA256)
             * ファームウェアの暗号化について追って実装する必要あり。
-            * 最終的にはcase2もcase1と同じ方式とする。2019/05/18時点ではルネサスSHAハッシュライブラリを組み込んでいるが、最終的にはmbed TLSを流用する予定。
 1. ブートローダは直前にインストールされていたアプリケーションにロールバックできてはいけない
     * ブートローダは直前にインストールされていたアプリケーションにロールバックできてはいけない: OK
 1. ブートローダは少なくとも1個のイメージでブートできるようシステムを維持できなければならない
@@ -328,7 +327,7 @@ typedef struct _PKCS_CONTROL_BLOCK
 ```
 
 # ダウンロードデータフォーマット
-* MOTファイルはデバイスに書き込む為の実データ以外のデータ（SHAハッシュ値など）を保持する機構がない
+* MOTファイルはデバイスに書き込む為の実データ以外のデータ（署名値など）を保持する機構がない
     * コメント的な機能があるようだが、規格で明確になってないので使わない
 * MOTファイル等のテキストデータの場合、バイナリと比べてデータ量が増える傾向にある
     * Amazon FreeRTOS OTAではアップデータをAWSに配してインターネット経由で量産済みのN台に配信する
@@ -391,16 +390,14 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * 注意：exeファイル単体では完全動作しない。DLLが必要。実行する場合はエクスプローラでDebugフォルダまでいき、他のDLLファイルがexeファイルと同じフォルダにある状態で実行すること。
 1. "Firm Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
-1. Select Firmware Verification Type で 以下のいずれかを選ぶ (他は未実装。順次対応を増やす予定)
-    * "hash-sha256"
+1. Select Firmware Verification Type で 以下を選ぶ (他は未実装。順次対応を増やす予定)
     * "sig-sha256-ecdsa"
 5. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
 1. Cut off Data Flashのチェックを外す：ブートローダのみインストールされている状態にユーザアプリケーションをインストールする場合
 1. Cut off Data Flashのチェックを入れる：ユーザアプリケーションを既にインストール済みのシステムにおいてAmazon FreeRTOS OTA経由でユーザアプリケーションをアップデートする場合
-1. User Program グループの Private Key Path が入力可能な場合、OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
-    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
-9. User Program グループの AES MAC Key が入力可能な場合、16バイトのHEX文字列を32文字分入力する
-1. User Program グループの File Path にユーザアプリケーションのMOTファイルを指定する。
+1. OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
+    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
+9. User Program グループの File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
 
@@ -488,17 +485,14 @@ Verified OK
 * AWS上で以下参考にOTAに関するIAMロールや、OTAジョブ生成を行う
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
 * RX65Nマイコン固有の設定情報：
-    * AWSサービス⇒IoT Core⇒管理⇒ジョブ⇒作成⇒OTA更新ジョブの作成⇒更新するデバイスの選択⇒次へ
-        * ここまではAWSのドキュメントと同じ
-    * 「カスタムの署名済みファームウェアイメージを使用します」を選択
-    * 「S3 のファームウェアイメージを選択またはアップロードします」を選択し、userprog.rsuを選択
-    * 「元のハッシュアルゴリズム」でSHA-1を選択
-    * 「元の暗号化アルゴリズム」でRSAを選択
-    * 「ここに PEM 形式の署名を貼り付けます。」に「aaa」等と入力
-        * 内容不問：userprog.rsu内にデータ検証用のデータがパッキングされているため
-    * 「デバイスのコード署名証明書のパス名」に「aaa」等と入力（内容不問）
+    * AWSサービス⇒IoT Core⇒管理⇒ジョブ⇒作成⇒OTA更新ジョブの作成⇒更新するデバイスの選択⇒作成済みの モノ を選択して次へ
+    * 「新しいファームウェアイメージに署名します」を選択
+    * 「コード署名プロファイル」を選択する
+        * 選択するプロファイルがない場合は「作成」を押して[AWSでコード署名させる方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#aws%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%89%E7%BD%B2%E5%90%8D%E3%81%95%E3%81%9B%E3%82%8B%E6%96%B9%E6%B3%95)に進む
+    * 「S3 のファームウェアイメージを選択またはアップロードします」を選択し、新しいuserprog.rsuを選択
     * 「デバイスのファームウェアイメージのパス名」に「aaa」等と入力（内容不問）
-    * 「OTA 更新ジョブの IAM ロール」を選択　⇒「ID」に任意の文字列を入れる（内容不問）
+    * 「OTA 更新ジョブの IAM ロール」を選択⇒次へ
+    * 「ID」に任意の文字列を入れる（内容不問）⇒作成
 
 # AWSでコード署名させる方法
 1. AWS IoT -> 管理 -> ジョブ -> 作成 -> Amazon FreeRTOS 無線通信経由 (OTA) の更新ジョブの作成 -> 更新するデバイスの選択 -> 新しいファームウェアイメージに署名します -> コード署名プロファイル
@@ -513,10 +507,9 @@ Verified OK
 
 # 実機動作確認方法
 ## 確実に動くビルド
-* https://github.com/renesas-rx/amazon-freertos/commit/b55890384b8763dd298edbdd49c7647667175ffd
+* https://github.com/renesas-rx/amazon-freertos/commit/9874706050109d710461cdcf75d1b931e55bfaac
 ## 動作確認済のボード
 * RX65N RSK (Ether)
-* RX65N GR-ROSE (Ether)
 ## ブートローダとアプリのOTAタイプのまとめ
 * Bootloader type: Initial firmware load from
 1. USB filesystem
@@ -568,7 +561,7 @@ void DEMO_RUNNER_RunDemos( void )
 3. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
     * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
-1. ファームウェア検証にECDSA+SHA256を使用する場合は、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む必要がある。
+1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む必要がある。
     * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
 ```
 -----BEGIN PUBLIC KEY-----
@@ -576,7 +569,7 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
 amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 -----END PUBLIC KEY-----
 ```
-5. ファームウェア検証にECDSA+SHA256を使用する場合は、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む必要がある。
+5. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む必要がある。
     * 改行コードなどの1行末処理が必要なので注意
     * [aws_ota_codesigner_certificate.h](https://github.com/renesas-rx/amazon-freertos/blob/c793f9f5434f5dbe6f33a81cf17da51267562191/demos/common/include/aws_ota_codesigner_certificate.h#L39)
 ```
@@ -631,9 +624,12 @@ bank 1 status = 0xff [LIFECYCLE_STATE_BLANK]
 bank info = 1. (start bank = 0)
 start installing user program.
 erase bank1 secure boot mirror area...OK
-copy secure boot from bank0 to bank1...OK
+copy secure boot (part1) from bank0 to bank1...OK
+copy secure boot (part2) from bank0 to bank1...OK
 ========== install user program phase ==========
-insert USB memory includes "userprog.rsu"
+erase install area (data flash): OK
+erase install area (code flash): OK
+send "userprog.rsu" via UART.
 ```
 15. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
 1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
