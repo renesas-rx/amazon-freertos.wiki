@@ -565,7 +565,9 @@ void DEMO_RUNNER_RunDemos( void )
 3. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
     * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
-1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む必要がある。
+1. ファームウェア検証に使用する鍵をOpenSSLで作成する
+    * [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む
     * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
 ```
 -----BEGIN PUBLIC KEY-----
@@ -573,7 +575,7 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
 amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 -----END PUBLIC KEY-----
 ```
-5. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む必要がある。
+6. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む
     * 改行コードなどの1行末処理が必要なので注意
     * [aws_ota_codesigner_certificate.h](https://github.com/renesas-rx/amazon-freertos/blob/c793f9f5434f5dbe6f33a81cf17da51267562191/demos/common/include/aws_ota_codesigner_certificate.h#L39)
 ```
@@ -594,7 +596,7 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
 "gQIhAO75WVGyGt58QCGNx3wMcbaDgJ4Xpqj0SWTWdxdz0jh1\n"\
 "-----END CERTIFICATE-----\n";
 ```
-6. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更し、再ビルド
+7. user_applicationプロジェクトのリセットベクタ周りのセクション設定をデバッグ用からブートローダから起動する用に変更し、再ビルド
     * デバッグ用: 0xFFFFFF80=EXEPTVECT, 0xFFFFFFFC=RESETVECT
     * ブートローダから起動する用: 0xFFFBFF80=EXEPTVECT, 0xFFFBFFFC=RESETVECT
         * OTA用のプロジェクトは、この設定不要。「ブートローダから起動する用」に設定済み
@@ -635,7 +637,7 @@ erase install area (data flash): OK
 erase install area (code flash): OK
 send "userprog.rsu" via UART.
 ```
-15. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
+16. Tera Termのファイル⇒ファイルを送信で「ファイルを送信」ウィンドウが開く
 1. オプション「バイナリ」にチェックを入れて、userprog.rsuを指定し送信開始
 1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
