@@ -390,7 +390,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * 注意：exeファイル単体では完全動作しない。DLLが必要。実行する場合はエクスプローラでDebugフォルダまでいき、他のDLLファイルがexeファイルと同じフォルダにある状態で実行すること。
 1. "Firm Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
-1. Select Firmware Verification Type で 以下を選ぶ (他は未実装。順次対応を増やす予定)
+1. Select Firmware Verification Type で 以下を選ぶ
     * "sig-sha256-ecdsa"
 5. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
 1. Cut off Data Flashのチェックを外す：ブートローダのみインストールされている状態にユーザアプリケーションをインストールする場合
