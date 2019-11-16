@@ -578,6 +578,7 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 ```
 5. ファームウェア検証にECDSA+SHA256を使用する場合は、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む必要がある。
     * 改行コードなどの1行末処理が必要なので注意
+    * [aws_ota_codesigner_certificate.h](https://github.com/renesas-rx/amazon-freertos/blob/c793f9f5434f5dbe6f33a81cf17da51267562191/demos/common/include/aws_ota_codesigner_certificate.h#L39)
 ```
 static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
 		"-----BEGIN CERTIFICATE-----\n"\
