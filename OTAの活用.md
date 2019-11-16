@@ -471,9 +471,9 @@ writing EC key
 $ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
 read EC key
 writing EC key
+```
 
 # OpenSSLでのテスト用の署名生成/検証方法
-```
 * <test.rsuに先にOpenSSLで作った秘密鍵で署名を付ける>
 ```
 $ openssl dgst -sha256 -sign secp256r1.privatekey test.rsu > signature.dat
