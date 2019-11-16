@@ -404,7 +404,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
 
-# OpenSSLでのECDSA+SHA256用の鍵ペア生成方法、および、テスト用の署名生成/検証方法
+# OpenSSLでのECDSA+SHA256用の鍵ペア生成方法
 * <CA証明書の作成>
 ```
 $ openssl ecparam -genkey -name secp256r1 -out ca.key
@@ -471,6 +471,8 @@ writing EC key
 $ openssl ec -in secp256r1.keypair -outform PEM -pubout -out secp256r1.publickey
 read EC key
 writing EC key
+
+# OpenSSLでのテスト用の署名生成/検証方法
 ```
 * <test.rsuに先にOpenSSLで作った秘密鍵で署名を付ける>
 ```
