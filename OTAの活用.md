@@ -675,11 +675,11 @@ send "userprog.rsu" via UART.
 * [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas-rx/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
 
 # AWS IoT Console ではできない OTA関連の AWS CLI の役に立つコマンド
-* 署名プロファイルのリストを取得
+* コード署名プロファイルのリストを取得
 ```
 aws signer list-signing-profiles
 ```
-* 署名プロファイルを削除
+* コード署名プロファイルを削除
 ```
 aws signer cancel-signing-profile --profile-name <user_profile_name>
 ```
