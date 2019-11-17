@@ -677,9 +677,9 @@ send "userprog.rsu" via UART.
 # AWS IoT Console ではできない OTA関連の AWS CLI の役に立つコマンド
 * コード署名プロファイルのリストを取得
 ```
-aws signer list-signing-profiles
+$ aws signer list-signing-profiles
 ```
 * コード署名プロファイルを削除
 ```
-aws signer cancel-signing-profile --profile-name <user_profile_name>
+$ aws signer cancel-signing-profile --profile-name <user_profile_name>
 ```
