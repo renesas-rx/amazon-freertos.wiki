@@ -4,7 +4,7 @@
 * 以降説明では「ですます調」でなくなります。
 
 # メモを書いている人
-* Signed-off-by: SheltyDog <hiroki.ishiguro.fv@renesas.com>
+*  hiroki.ishiguro.fv@renesas.com
 
 # ブートローダの構築
 ## ブートローダとは？
