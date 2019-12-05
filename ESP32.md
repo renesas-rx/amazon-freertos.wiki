@@ -71,24 +71,28 @@ https://www.python.org/downloads/release/python-2716/
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_wakeup.PNG" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_wakeup.PNG" width="480px" target="_blank"></a>
 
-* "cd AT application for ESP32をインストールしたディレクトリ\esp32-at-masute\tools"と入力しEnter
+* "cd AT application for ESP32をインストールしたディレクトリ\esp32-at-master\tools"と入力しEnter
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_work.PNG" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_work.PNG" width="480px" target="_blank"></a>
 
 * AWSクライアント証明書(xxx-certificate.pem.crt)、秘密鍵(xxx-private.pem.key)をAT application for ESP32をインストールしたディレクトリ中のtoolsフォルダ内に保存
 
-* コマンドプロンプトで"python AtPKI.py generate_bin -b at_cert.bin cert xxx-certificate.pem.crt"と入力しEnter -> "python AtPKI.py generate_bin -b at_key.bin key xxx-private.pem.key"と入力しEnter  
+* https://docs.aws.amazon.com/ja_jp/iot/latest/developerguide/managing-device-certs.html
+にアクセス後、Amazon ルートCA1  (AmazonRootCA1.pem)をダウンロードし,toolフォルダ内に保存してください
+
+* コマンドプロンプトで"python AtPKI.py generate_bin -b at_cert.bin cert xxx-certificate.pem.crt"と入力しEnter -> "python AtPKI.py generate_bin -b at_key.bin key xxx-private.pem.key"と入力しEnter -> 
+"python AtPKI.py generate_bin -b at_ca.bin ca AmazonRootCA1.pem"と入力しEnter  
 ※xxxはユーザにより異なります
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/bin_create_command.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/bin_create_command.png" width="600px" target="_blank"></a>
 
-* コマンドが正しく実行されると、toolsフォルダ内にat_cert.binとat_key.binが生成されます
+* コマンドが正しく実行されると、toolsフォルダ内にat_cert.binとat_key.binとat_ca.binが生成されます
 
 ### Flash Download Toolsとbinデータの移動
 
 * 事前準備（ソフトウェア）でダウンロードしたFlash Download Toolsのzipファイルを展開
 
-* 展開したFlash Download Toolsと作成したat_cert.binとat_key.binをCドライブ直下などパスに2バイト文字や空白が入らない場所に移動  
+* 展開したFlash Download Toolsと作成したat_cert.binとat_key.binとat_ca.binをCドライブ直下などパスに2バイト文字や空白が入らない場所に移動  
 ※パスに2バイト文字や空白が入っているとFlash Download Toolsが起動できなかったり、うまくデータの書き込みが出来ないことがあります
 
 ### PCとESP32の接続
@@ -128,16 +132,18 @@ https://www.python.org/downloads/release/python-2716/
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" width="450px" target="_blank"></a>
 
 * Flash Download Toolを以下のように設定します  
-① SPIDownload を選択  
-② at_cert.bin の保存フォルダを指定  
-③ メモリアドレスを 0x2a000 と記入  
-④ at._key.bin の保存フォルダを指定  
-⑤ メモリアドレスを 0x2c000 と記入  
-⑥ SPIのコンフィグを図のように設定  
-⑦ COM を選択  
-⑧ BUID を 1152000 に設定  
-⑨ ESP32のRSTボタンを押す  
-⑩ START を選択
+① SPIDownload を選択
+② at_cert.bin の保存フォルダを指定
+③ メモリアドレスを 0x2a000 と記入
+④ at_key.bin の保存フォルダを指定
+⑤ メモリアドレスを 0x2c000 と記入
+⑥ at_ca.bin の保存フォルダを指定
+⑦ メモリアドレスを 0x2e000 と記入
+⑧ SPIのコンフィグを図のように設定
+⑨ COM を選択
+⑩ BAUD を 1152000 に設定
+⑪ ESP32のRSTボタンを押す
+⑫ START を選択
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" width="450px" target="_blank"></a>
 
