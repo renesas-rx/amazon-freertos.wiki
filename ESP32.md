@@ -132,18 +132,18 @@ https://www.python.org/downloads/release/python-2716/
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_wakeup.png" width="450px" target="_blank"></a>
 
 * Flash Download Toolを以下のように設定します  
-① SPIDownload を選択
-② at_cert.bin の保存フォルダを指定
-③ メモリアドレスを 0x2a000 と記入
-④ at_key.bin の保存フォルダを指定
-⑤ メモリアドレスを 0x2c000 と記入
-⑥ at_ca.bin の保存フォルダを指定
-⑦ メモリアドレスを 0x2e000 と記入
-⑧ SPIのコンフィグを図のように設定
-⑨ COM を選択
-⑩ BAUD を 1152000 に設定
-⑪ ESP32のRSTボタンを押す
-⑫ START を選択
+① SPIDownload を選択  
+② at_cert.bin の保存フォルダを指定  
+③ メモリアドレスを 0x2a000 と記入  
+④ at_key.bin の保存フォルダを指定  
+⑤ メモリアドレスを 0x2c000 と記入  
+⑥ at_ca.bin の保存フォルダを指定  
+⑦ メモリアドレスを 0x2e000 と記入  
+⑧ SPIのコンフィグを図のように設定  
+⑨ COM を選択  
+⑩ BAUD を 1152000 に設定  
+⑪ ESP32のRSTボタンを押す  
+⑫ START を選択  
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/flash_download_start.png" width="450px" target="_blank"></a>
 
