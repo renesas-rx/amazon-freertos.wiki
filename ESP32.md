@@ -14,7 +14,7 @@
 
 # 各ツールのインストール
 ### Pythonのインストール
-Python 2.xをインストールしてください。
+Python 2.xをインストールしてください。  
 https://www.python.org/downloads/release/python-2716/
 
 <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/gr-rose_with_python_download.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/python_download.png" width="480px" target="_blank"></a>
