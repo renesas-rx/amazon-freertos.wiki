@@ -122,8 +122,8 @@ https://www.python.org/downloads/release/python-2716/
     PmodUSBUART    ----- ESP32  
     pin2(RxD)      ----- J2 Pin1(TxD)  
     pin3(TxD)      ----- J2 Pin2(RxD)  
-    pin5(GND)      ----- Pmod Pin6(GND)  
-    pin6(Vcc)      ----- Pmod Pin7(Vcc)
+    pin5(GND)      ----- Pmod Pin5(GND)  
+    pin6(Vcc)      ----- Pmod Pin6(Vcc)
 
 ### ESP32へbinを書き込む
 
