@@ -59,10 +59,9 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 5. 以下ブートローダのプロジェクトをe2 studioでビルドする
     * C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2
         * ビルド後、\HardwareDebug\boot_loader.mot が存在することを確認
-1. 以下テストのプロジェクトをe2 studioで読み込み、ビルドロケーションを変更する
-    * プロジェクトエクスプローラ→aws_testsで右クリック→プロパティ→C/C++ ビルド→「自動的にMakefileを生成」のチェックを外す→ビルド・ディレクトリーに以下を入力
-        * C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug
 1. e2 studioを閉じておく
+1. Renesas Flash Programmer を使用してRX65Nをブランクチップ状態にする（全消去）
+    * なぜならば、デュアルバンクの裏面が起動バンクになっているとデバイステスタでの自動制御と整合が合わないため
 1. Windows環境変数に以下を追加する
     * AWS_ACCESS_KEY_ID
         * AWSのアクセスキーID：AKIARLZC6.................XG のような文字列
