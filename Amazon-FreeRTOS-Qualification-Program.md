@@ -46,6 +46,8 @@ PC-----------------+
         * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
+1. opensslでテスト用の鍵を作る
+    * [参考リンク](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
 1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
@@ -75,8 +77,6 @@ PC-----------------+
 ```
 # device.json の例
 * "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
-* "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
-* "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
 ```
 [
   {
@@ -120,7 +120,8 @@ PC-----------------+
 ```
 # userdata.json の例
 * "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要
-* 
+* "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
+* "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
 ```
 {
   "sourcePath": "C:/devicetester_afreertos_win/amazon-freertos",
