@@ -46,11 +46,11 @@ PC-----------------+
         * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
-1. デバイステスタのconfigsフォルダの[コンフィグファイル](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
+1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
-1. デバイステスタのconfigsフォルダのデバイスファイル例を参考に更新する
+1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\device.json
-1. デバイステスタのconfigsフォルダのユーザデータファイル例を参考に更新する
+1. デバイステスタのconfigsフォルダのを参考に更新する
     * C:\devicetester_afreertos_win\configs\userdata.json
 
 # config.json の例
@@ -118,7 +118,7 @@ PC-----------------+
   }
 ]
 ```
-# device.json の例
+# userdata.json の例
 * "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要
 * 
 ```
