@@ -44,5 +44,5 @@ PC-----------------+
     * C:\devicetester_afreertos_win
         * このフォルダを「デバイステスタのルートフォルダ」とする
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
-    *  
+    * C:\devicetester_afreertos_win\amazon-freertos
 
