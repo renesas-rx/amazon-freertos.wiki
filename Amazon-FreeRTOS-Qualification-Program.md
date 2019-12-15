@@ -46,8 +46,12 @@ PC-----------------+
         * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
-1. デバイステスタのコンフィグファイルを変更する
+1. デバイステスタのconfigsフォルダのコンフィグファイルを変更する
     * C:\devicetester_afreertos_win\configs\config.json
+1. デバイステスタのconfigsフォルダのデバイスファイルを変更する
+    * C:\devicetester_afreertos_win\configs\device.json
+1. デバイステスタのconfigsフォルダのユーザデータファイルを変更する
+    * C:\devicetester_afreertos_win\configs\userdata.json
 
 # config.json の例
 * "awsRegion" を使用しているリージョンに変更
@@ -66,6 +70,93 @@ PC-----------------+
   "awsRegion": "ap-northeast-1",
   "auth": {
     "method": "environment"
+  }
+}
+```
+# device.json の例
+* "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
+* "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
+* "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
+```
+[
+  {
+    "id": "<renesas-pool-id-1>",
+    "sku": "<RX65N Starter Kit>",
+    "features": [
+      {
+        "name": "WIFI",
+        "value": "No"
+      },
+      {
+        "name": "OTA",
+        "value": "Yes"
+      },
+      {
+        "name": "TCP/IP",
+        "value": "On-chip"
+      },
+      {
+        "name": "TLS",
+        "value": "On-chip"
+      }
+    ],
+    "devices": [
+      {
+        "id": "<renesas-pool-id-1>",
+        "connectivity": {
+          "protocol": "uart",
+          "serialPort": "COM6"
+        },
+        "identifiers": [
+          {
+            "name": "serialNo",
+            "value": "<serialNo-value>"
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+# device.json の例
+* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要
+* 
+```
+{
+  "sourcePath": "C:/devicetester_afreertos_win/amazon-freertos",
+  "buildTool": {
+    "name": "e2studio",
+    "version": "7.6",
+    "command": [
+      "C:/devicetester_afreertos_win/configs/script_templates/build.bat"
+    ]
+  },
+  "flashTool":{
+    "name": "RFPV3",
+    "version": "v3.06",
+    "command": [
+      "C:/devicetester_afreertos_win/configs/script_templates/flash.bat"
+    ]
+  },
+  "clientWifiConfig": {
+    "wifiSSID": "xxxxx",
+    "wifiPassword": "xxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+  "testWifiConfig": {
+    "wifiSSID": "xxxxx",
+    "wifiPassword": "xxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+   "otaConfiguration":{
+    "otaFirmwareFilePath":"C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/e2studio/HardwareDebug/userprog.rsu",
+    "deviceFirmwareFileName":"userprog.rsu",
+    "awsSignerPlatform":"AmazonFreeRTOS-Default",
+    "awsSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb",
+    "awsUntrustedSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
+    "awsSignerCertificateFileName":"xxxxx.xxx",
+    "compileCodesignerCertificate":true,
+    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/common/config_files"
   }
 }
 ```
