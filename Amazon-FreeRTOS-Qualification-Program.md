@@ -71,7 +71,8 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
     * C:\devicetester_afreertos_win\configs\device.json
 1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\userdata.json
-1. デバイステスタのconfigs\script_templatesフォルダのXXXX
+1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
 # config.json の例
 * "awsRegion" を使用しているリージョンに変更
 ```
