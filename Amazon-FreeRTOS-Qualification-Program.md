@@ -48,6 +48,17 @@ PC-----------------+
     * C:\devicetester_afreertos_win\amazon-freertos
 1. opensslでテスト用の鍵を作る
     * [参考リンク](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む（以下は例）
+    * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
+amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
+-----END PUBLIC KEY-----
+```
+1. 以下ブートローダのプロジェクトをe2 studioでビルドする
+    * C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2
+        * ビルド後、\HardwareDebug\boot_loader.mot が存在することを確認
 1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
