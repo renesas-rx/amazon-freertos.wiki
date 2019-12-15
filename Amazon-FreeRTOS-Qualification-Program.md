@@ -43,6 +43,29 @@ PC-----------------+
 1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
     * C:\devicetester_afreertos_win
         * このフォルダを「デバイステスタのルートフォルダ」とする
+        * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
+1. デバイステスタのコンフィグファイルを変更する
+    * C:\devicetester_afreertos_win\configs\config.json
 
+# config.json の例
+* "awsRegion" を使用しているリージョンに変更
+```
+{
+  "log": {
+    "location": "../logs/"
+  },
+  "configFiles": {
+    "root": "../configs",
+    "device": "../configs/device.json"
+  },
+  "testPath": "../tests/",
+  "reportPath": "../results/",
+  "certificatePath": "../certificates/",
+  "awsRegion": "ap-northeast-1",
+  "auth": {
+    "method": "environment"
+  }
+}
+```
