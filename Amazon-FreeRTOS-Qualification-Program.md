@@ -56,9 +56,15 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
 amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 -----END PUBLIC KEY-----
 ```
-1. 以下ブートローダのプロジェクトをe2 studioでビルドする
+5. 以下ブートローダのプロジェクトをe2 studioでビルドする
     * C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2
         * ビルド後、\HardwareDebug\boot_loader.mot が存在することを確認
+1. Windows環境変数に以下を追加する
+    * AWS_ACCESS_KEY_ID
+        * AWSのアクセスキーID：AKIARLZC6.................XG のような文字列
+    * AWS_SECRET_ACCESS_KEY
+        * AWSのシークレットアクセスキー：U6FyF/...................GxJw のような文字列
+    * AWSのアクセスキーIDとシークレットアクセスキーはAWS IAMにてユーザ毎に作成可能
 1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
