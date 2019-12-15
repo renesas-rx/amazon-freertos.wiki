@@ -73,6 +73,12 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
     * C:\devicetester_afreertos_win\configs\userdata.json
 1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
 1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. コマンドプロンプトで"c:\devicetester_afreertos_win\bin"に移動し以下のように実行する
+```
+devicetester_win_x86-64.exe run-suite --userdata userdata.json
+```
+1. デバイステスタのresultsフォルダにテスト結果が記録されていく
+    * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
 # config.json の例
 * "awsRegion" を使用しているリージョンに変更
 ```
