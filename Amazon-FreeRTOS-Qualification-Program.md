@@ -17,13 +17,14 @@
 ## 接続方法
 ```
 RX65N RSK (2MB) ---+---Ethernet HUB---インターネット接続可能なルータ
-                   |
+ |(*)              |
 PC-----------------+
+ |(ACアダプタ)
+電源
 
-RX65N RSK (2MB)とPCは別途以下2接続が成されていること。
+* (*)RX65N RSK (2MB)とPCは別途以下2接続が成されていること。
 ・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
 ・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
-また、RX65N RSK (2MB)は別途ACアダプタで給電されていること。
 ```
 
 # ソフトウェア環境@RX65N RSK (2MB)
