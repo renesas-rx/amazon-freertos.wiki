@@ -50,7 +50,7 @@ PC-----------------+
     * C:\devicetester_afreertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\device.json
-1. デバイステスタのconfigsフォルダのを参考に更新する
+1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\userdata.json
 
 # config.json の例
