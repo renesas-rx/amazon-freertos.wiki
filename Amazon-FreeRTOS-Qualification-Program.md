@@ -33,12 +33,16 @@ PC-----------------+
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[Amazon FreeRTOS の以前の IDT バージョン](https://docs.aws.amazon.com/freertos/latest/userguide/idt-prev-versions-afr.html) を入手
-    * 動作確認済みのバージョン: DT v1.1 for Amazon FreeRTOS v1.4.7
+    * 動作確認済みのバージョン: IDT v1.1 for Amazon FreeRTOS v1.4.7
         * IDT for Amazon FreeRTOS: Windows
+        * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
 
 * [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
 
 # 手順
-1. aaa
- 
+1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
+    * C:\devicetester_afreertos_win
+        * このフォルダを「デバイステスタのルートフォルダ」とする
+1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
+    *  
 
