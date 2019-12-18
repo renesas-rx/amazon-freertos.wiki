@@ -185,7 +185,7 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
     "awsUntrustedSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
     "awsSignerCertificateFileName":"xxxxx.xxx",
     "compileCodesignerCertificate":true,
-    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/common/config_files"
+    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/common/config_files/aws_demo_config.h"
   }
 }
 ```
