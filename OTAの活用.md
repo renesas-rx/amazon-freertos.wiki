@@ -405,14 +405,14 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. Select Firmware Verification Type で 以下を選ぶ
     * "sig-sha256-ecdsa"
 5. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
-1. Output Binary Formatのチェックを外す：ブートローダ+ユーザアプリケーション(署名付き)を結合し1枚のMOTファイル(MOTフォーマット)にする場合
-1. Output Binary Formatのチェックを入れる：ユーザアプリケーション(署名付き)、RSUファイル(バイナリフォーマット)にする場合
+1. Output Binary Formatのチェックを入れる：ユーザアプリケーション(署名付き)をRSUファイル(バイナリフォーマット)で出力する設定
 1. Private Key Path に OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
     * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
 9. Boot Loader File Path にブートローダのMOTファイルを制定する
 1. File Path にユーザアプリケーションのMOTファイルを指定する。
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
-1. Generateボタンを押して userprog.rsu (または userprog.mot) を出力する
+1. Generateボタンを押して userprog.rsu を出力する
+    * 参考: Output Binary Format のチェックを外すと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである。
 
 # OpenSSLでのECDSA+SHA256用の鍵ペア生成方法
 * <CA証明書の作成>
