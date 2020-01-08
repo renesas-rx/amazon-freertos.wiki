@@ -284,11 +284,11 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  initial firmware    | <768KB>   |
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
- |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
+ |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
- |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
+ |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 13. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
@@ -296,15 +296,15 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <768KB>   |
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
- |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
+ |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
- |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
+ |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 14. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
-15. 以下繰り返し
+15. 以下繰り返し(9に戻る)
 
 ## 電源断対策
 * ブートローダの重要要件として、イメージの正当性検証がある
