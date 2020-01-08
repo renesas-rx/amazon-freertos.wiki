@@ -178,7 +178,7 @@
 1. ブランクチップを用意する
 1. BootloaderをROMライタで書き込む
 1. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
-1. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
+1. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込みソフトウェアリセット
 1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
@@ -233,7 +233,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-4. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込む
+4. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込みソフトウェアリセット
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  initial firmware    | <768KB>   |
