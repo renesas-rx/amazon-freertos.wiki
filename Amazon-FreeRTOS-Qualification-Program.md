@@ -30,6 +30,8 @@ PC-----------------+
 # ソフトウェア環境@RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas-rx/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas-rx/amazon-freertos/releases/tag/v1.4.7-rx-0.1.17
+        * NGが2件出るが、NGについてAmazonに問い合わせし問題ないことを確認。
+            * test result log: xxxxxx
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[Amazon FreeRTOS の以前の IDT バージョン](https://docs.aws.amazon.com/freertos/latest/userguide/idt-prev-versions-afr.html) を入手
