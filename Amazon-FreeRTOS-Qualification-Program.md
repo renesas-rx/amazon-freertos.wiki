@@ -196,7 +196,6 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 # build.bat の例
 * <<C:\Renesas\e2_studio_v760\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
-* GitHubに登録されているプロジェクトはE2 Liteなので、E1使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 ```
 C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_afreertos_win\results -import C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio -cleanBuild all
 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2\HardwareDebug\boot_loader.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot"
@@ -205,6 +204,8 @@ C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -app
 ```
 # flash.bat の例
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
+* GitHubに登録されているプロジェクトはE2 Liteなので、E1使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
+
 ```
 "C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project_dummy.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
 "C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
