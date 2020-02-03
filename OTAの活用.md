@@ -368,7 +368,8 @@ offset              component           contents name               length(byte)
 0x0000012c          Option              Dataflash Flag              4
 0x00000130                              Dataflash Start Address     4
 0x00000134                              Dataflash End Address       4
-0x00000138                              Resereved(0x00)             200
+0x00000138                              Image Size                  4
+0x0000013c                              Resereved(0x00)             196
 0x00000200          Descriptor          Sequence Number             4               ---
 0x00000204                              Start Address               4                |
 0x00000208                              End Address                 4                |
@@ -388,6 +389,10 @@ Firmware Verification Type
                           例: sig-sha256-ecdsa
 Signature/MAC/Hash size : ファームウェア検証に用いる署名値やMAC値やハッシュ値などのデータサイズです。
 Signature/MAC/Hash      : ファームウェア検証に用いる署名値やMAC値やハッシュ値です。
+Dataflash Flag          : 【RX MCU特有】データフラッシュ用のデータが含まれるか否かを表すフラグです。
+Dataflash Start Address : 【RX MCU特有】データフラッシュの開始アドレスです。
+Dataflash End Address   : 【RX MCU特有】データフラッシュの終了アドレスです。
+Image Size              : OTA Imageのバイトサイズです。
 Sequence Number         : シーケンス番号は、新しい OTA イメージを構築する前に増加させる必要があります。
                         　Renesas Secure Flash Programmerにてユーザが指定可能です。
                           ブートローダーは、この番号を使用してブートするイメージを決定します。
