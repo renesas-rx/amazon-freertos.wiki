@@ -665,6 +665,7 @@ send "userprog.rsu" via UART.
 1. バージョンデータ値を増加させ(0.9.2 -> 0.9.3等)、再ビルド
     * [aws_application_version.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_application_version.h)
 1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
+    * このとき、MOTファイル変換ツールのタブは"Initial Firm" ではなく、"Update Firm" を選択する
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
     * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
 1. boot_loader 経由でaws_demosを実行するとaws_demos 上のOTAエージェントがS3上のuserprog.rsuを検出し、RX65Nのファームウェアが書き変わり、自動的にリブートしてファームアップデートが完了。
