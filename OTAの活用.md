@@ -269,6 +269,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
     * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
     * つまり、FAWに設定すべきは、buffer領域である。
 * バンクスワップするとFAWの設定範囲もスワップされるのではないか？
+    * されない。
     * 例えば下図において、FAWに0xFFE00000-0xFFEC0000を設定しバンクスワップしても、FAWは0xFFE00000-0xFFEC0000のまま。
 9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 10. initial firmwareがtemporary areaにnext firmwareを書き込む
