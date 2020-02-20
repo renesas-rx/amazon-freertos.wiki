@@ -188,7 +188,13 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
         * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
-1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+* FAWの意味合い
+    * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
+    * つまり、FAWに設定すべきは、buffer領域である。
+* バンクスワップするとFAWの設定範囲もスワップされるのではないか？
+    * されない。
+    * 例えば下図において、FAWに0xFFE00000-0xFFEC0000を設定しバンクスワップしても、FAWは0xFFE00000-0xFFEC0000のまま。
+9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 1. initial firmwareがtemporary areaにnext firmwareを書き込む
 1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
