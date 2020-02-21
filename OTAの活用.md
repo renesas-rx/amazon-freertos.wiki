@@ -424,6 +424,8 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
     * Image Size を Descriptor に入れて OTA Image(Signed area) に含めなければならない
         * 現状常にバンク全面分をROMデータ化しているが、バンク全面にコードが詰まっているケースは少なく、特にネットワーク経由でダウンロードデータを配信する場合は転送データ量を1バイトでも削減すべきであり、従って常にROMデータ長は可変であることを前提としなければならない。
         * 2020/02/21 時点ではGitHub上各種コードは修正完了していないが、Image SizeはHardware IDの次に移動するものとする（修正したら本課題の説明は削除）
+    * 将来データ暗号化を考える場合、OTA Image(Signed area)のうち、Descriptor は非暗号領域としたほうがよい。
+        * ∵Image Sizeは平文にしておかないと、何バイト暗号化されているか不明になるため
 
 ## MOTファイル変換ツール使用方法
 1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
