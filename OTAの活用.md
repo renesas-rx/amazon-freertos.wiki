@@ -650,8 +650,8 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
     * ストップ: 1bit
     * フロー制御: none
     * 改行コード: CRLF
-1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だとバイナリファイル転送がうまくいかない現象が有る）
-    * TeraTerm(Ver 4.89)以降では、以下の通り TeraTerm.iniファイルにFileSendHighSpeedMode=offを設定すると 115200bps でも転送可能。
+1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だと57600bps以上の転送速度でのバイナリファイル転送がうまくいかない現象が有る）
+    * Tera Term 4.89以降では、以下の通り TeraTerm.iniファイルにFileSendHighSpeedMode=offを設定すると 115200bps でも転送可能(たぶん115200以上でもOK)。
         * https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode
 1. RX65N RSKにACアダプタで給電する
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
