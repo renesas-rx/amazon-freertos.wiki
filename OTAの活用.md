@@ -128,14 +128,16 @@
 * デュアルバンク機構は、1チップでファームウェアアップデートを実現するための常套手段である
 * 1チップでファームアップデートを実現する場合、新しいイメージを格納しておくためのバッファ領域がチップ内で必要となり、多くの場合はこれまでに説明した通り、「物理メモリ容量の半分をバッファとして使用する」
     * RX65Nは最大2MBのROM容量があるが、ユーザが使用できる量は1MBであることに注意
-    * ファームウェアアップデート機能を実現する場合は、この点を最初に認識する必要がある
+    * ファームウェアアップデート機能をワンチップで実現する場合は、この点を最初に認識する必要がある
+    * 外部シリアルフラッシュ・EEPROM等のストレージを配するための部品代に制約がないならばこの限りではない
+        * むしろ、元から外部シリアルフラッシュ・EEPROMを持ったシステムのMCU部にファームウェアアップデート機能を追加するケースにおいては、RX65Nのようにデュアルバンク機構をもったMCUであったとしても、バッファ領域を外部シリアルフラッシュ・EEPROMとし、MCU内部フラッシュメモリを全面ユーザ領域とするのが健全であろう
 
 ### フラッシュメモリの仕様おさらい: 補足②
 * 従来のフラッシュメモリ内蔵マイコンは、フラッシュメモリ書換時にはRAMにファームウェア書換動作を行うプログラムを配置し、RAMにプログラムカウンタを飛ばし、RAM上からフラッシュメモリ書換コマンドを実行しなければならなかった
 * このため、システム動作を維持したままフラッシュメモリを書き換えることは非常に難しかった
 * RX65Nのようにバンク構造を持つフラッシュメモリ内蔵マイコンでは、BGO(バックグラウンドオペレーション)機能により、この問題を回避できる製品が存在する
 * BGO機能を使うことで、例えばbank0にbank1に対するファームウェア書換動作を行うプログラムを配置し実行することが可能となる
-* このとき、割り込みベクタもすべてbank0に配置しておけば、システム動作を維持したままフラッシュメモリを書き換えることが非常に容易となる
+* このとき、割り込みベクタおよび割り込みベクタのジャンプ先にある割り込み処理関数もすべてbank0に配置しておけば、システム動作を維持したままフラッシュメモリを書き換えることが非常に容易となる
 
 ### ブートローダとファームウェアアップデート機構
 * ファームウェアアップデート機構には以下2大処理が必要である
@@ -168,11 +170,20 @@
 * ブートローダ用の256KBはブート時に実行したい処理に依存するため、ユーザ依存である
 * 256KBは相当余裕のある数値であるが、ネットワーク経由の初期ファームロードを考える場合はAmazon FreeRTOSなどのネットワークスタックをブートローダに入れなければならずその場合は不足するかもしれない
 * 逆にネットワークロードが不要で、初期ファームウェアのロード時にUARTを使う場合は少ない容量(16KB等)で済む場合もある
-* 本稿ではUSBメモリを用いた初期ファームウェアのロードを実現するため、その動作に十分な256KBとした
+* 本稿ではネットワーク経由の初期ファームロードも想定に入れているため、その動作に十分な256KBとした
+    * (実際は現状最も採用頻度の高いと思われるUARTによる初期ファームウェアのロードを実現しており、256KB中の32KB程度の容量しか使っていない)
 * この場合、ユーザアプリが使用できるROM容量は768KBとなる。Amazon FreeRTOSはこの768KB側に格納される
 * Bootloader(mirror)というのは、バンクスワップ後にbank0とbank1の内容が入れ替わったあとでも、まったく同じBootloaderが動作するようにするために必要な部分である
     * マイコンとしてのリセットベクタが0xFFFFFFFCであるため、バンクスワップ動作に備えてbank0とbank1の下位エリアには同じBootloaderを仕込んでおく必要がある
 * user application の先頭0x300バイトはBootloaderがuser applicationを検証するための署名データ等を入れる領域のため、user applicationの開始アドレスは0x300バイト後方にずらしてセクション設定を行う必要がある
+* ブートローダは本来immutable(不変)であるべきだが、ブートローダに不具合があり更新したいケースと相反する
+    * この課題の暫定対策は以下のいずれかと考えられる
+        * セキュリティ要件であるimmutable(不変)を諦めてブートローダを更新できる仕組みを入れる
+        * 市場投入後に不具合が発生しない程度のシンプルなブートローダ機能に留める（ネットワークスタック等はブートローダに入れ込まない、等）
+    * この課題の恒久対策は以下と考えられる
+        * マイコン機能として以下をハードウェア実装する
+            * ユーザ指定の特定領域の署名検証機能および署名値の更新機能
+            * ユーザ指定の署名検証用公開鍵のマイコンへの登録（書込み）機能
 
 ### ファームウェア書き込み順序
 1. ブランクチップを用意する
@@ -188,7 +199,13 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
         * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
-1. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
+* FAWの意味合い
+    * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
+    * つまり、FAWに設定すべきは、buffer領域である。
+* バンクスワップするとFAWの設定範囲もスワップされるのではないか？
+    * されない。
+    * 例えば下図において、FAWに0xFFE00000-0xFFEC0000を設定しバンクスワップしても、FAWは0xFFE00000-0xFFEC0000のまま。
+9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 1. initial firmwareがtemporary areaにnext firmwareを書き込む
 1. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
@@ -265,6 +282,12 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
         * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
+* FAWの意味合い
+    * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
+    * つまり、FAWに設定すべきは、buffer領域である。
+* バンクスワップするとFAWの設定範囲もスワップされるのではないか？
+    * されない。
+    * 例えば下図において、FAWに0xFFE00000-0xFFEC0000を設定しバンクスワップしても、FAWは0xFFE00000-0xFFEC0000のまま。
 9. Bootloader(mirror)がinitial firmwareにジャンプする（initial firmwareが起動する）
 10. initial firmwareがtemporary areaにnext firmwareを書き込む
 ```
@@ -318,6 +341,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
              * Amazon Web Servicesに繋ぐときは署名検証が推奨されているので署名検証方式とする
              * Amazon Web Servicesに繋がない場合かつ鍵のハンドリングを考えない場合は、ハッシュでもよい。
                  * ブートローダ自体はハッシュでも正当性検証ができるように作っておく
+                 * ただしこれは公開鍵系暗号の概念を理解していない初心者向け、または公開鍵系暗号の概念を理解した上でセキュリティ実装にコストを掛けたくない上級者向けであり、基本的に非推奨
 
 ## データフラッシュを用いたシステム上定数データのハンドリング
 * Amazon FreeRTOSはシステム動作中に必要になる鍵データや証明書データを不揮発性メモリに書き込むことをシステムに対し要求する
@@ -368,7 +392,8 @@ offset              component           contents name               length(byte)
 0x0000012c          Option              Dataflash Flag              4
 0x00000130                              Dataflash Start Address     4
 0x00000134                              Dataflash End Address       4
-0x00000138                              Resereved(0x00)             200
+0x00000138                              Image Size                  4
+0x0000013c                              Resereved(0x00)             196
 0x00000200          Descriptor          Sequence Number             4               ---
 0x00000204                              Start Address               4                |
 0x00000208                              End Address                 4                |
@@ -388,6 +413,10 @@ Firmware Verification Type
                           例: sig-sha256-ecdsa
 Signature/MAC/Hash size : ファームウェア検証に用いる署名値やMAC値やハッシュ値などのデータサイズです。
 Signature/MAC/Hash      : ファームウェア検証に用いる署名値やMAC値やハッシュ値です。
+Dataflash Flag          : 【RX MCU特有】データフラッシュ用のデータが含まれるか否かを表すフラグです。
+Dataflash Start Address : 【RX MCU特有】データフラッシュの開始アドレスです。
+Dataflash End Address   : 【RX MCU特有】データフラッシュの終了アドレスです。
+Image Size              : OTA Imageのバイトサイズです。
 Sequence Number         : シーケンス番号は、新しい OTA イメージを構築する前に増加させる必要があります。
                         　Renesas Secure Flash Programmerにてユーザが指定可能です。
                           ブートローダーは、この番号を使用してブートするイメージを決定します。
@@ -403,6 +432,12 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 * [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
     * Visual Studio (C#) でデバッグ可能
     * 「MOTファイル変換ツール」と呼称
+* 課題
+    * Image Size を Descriptor に入れて OTA Image(Signed area) に含めなければならない
+        * 現状常にバンク全面分をROMデータ化しているが、バンク全面にコードが詰まっているケースは少なく、特にネットワーク経由でダウンロードデータを配信する場合は転送データ量を1バイトでも削減すべきであり、従って常にROMデータ長は可変であることを前提としなければならない。
+        * 2020/02/21 時点ではGitHub上各種コードは修正完了していないが、Image SizeはHardware IDの次に移動するものとする（修正したら本課題の説明は削除）
+    * 将来データ暗号化を考える場合、OTA Image(Signed area)のうち、Descriptor は非暗号領域としたほうがよい。
+        * ∵Image Sizeは平文にしておかないと、何バイト暗号化されているか不明になるため
 
 ## MOTファイル変換ツール使用方法
 1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
@@ -415,11 +450,11 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. Output Binary Formatのチェックを入れる：ユーザアプリケーション(署名付き)をRSUファイル(バイナリフォーマット)で出力する設定
 1. Private Key Path に OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
     * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
-9. Boot Loader File Path にブートローダのMOTファイルを制定する
-1. File Path にユーザアプリケーションのMOTファイルを指定する。
+9. Boot Loader File Path にブートローダのMOTファイルを指定する
+1. File Path にユーザアプリケーションのMOTファイルを指定する
     * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
-    * 参考: Output Binary Format のチェックを外すと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである。
+    * 参考: Output Binary Format のチェックを外すと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
 
 # OpenSSLでのECDSA+SHA256用の鍵ペア生成方法
 * <CA証明書の作成>
@@ -627,7 +662,9 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
     * ストップ: 1bit
     * フロー制御: none
     * 改行コード: CRLF
-1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だとバイナリファイル転送がうまくいかない現象が有る）
+1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だと57600bps以上の転送速度でのバイナリファイル転送がうまくいかない現象が有る）
+    * Tera Term 4.89以降では、以下の通り TeraTerm.iniファイルにFileSendHighSpeedMode=offを設定すると 115200bps でも転送可能(たぶん 115200bps 以上でもOK)。
+        * https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode
 1. RX65N RSKにACアダプタで給電する
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
 1. e2 studio でboot_loaderプロジェクトを実行する
@@ -660,6 +697,7 @@ send "userprog.rsu" via UART.
 1. バージョンデータ値を増加させ(0.9.2 -> 0.9.3等)、再ビルド
     * [aws_application_version.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_application_version.h)
 1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
+    * このとき、MOTファイル変換ツールのタブは"Initial Firm" ではなく、"Update Firm" を選択する
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
     * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
 1. boot_loader 経由でaws_demosを実行するとaws_demos 上のOTAエージェントがS3上のuserprog.rsuを検出し、RX65Nのファームウェアが書き変わり、自動的にリブートしてファームアップデートが完了。
@@ -689,6 +727,11 @@ send "userprog.rsu" via UART.
 
 # 通信性能に関する考察
 * [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas-rx/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
+
+# 量産時のメモリ保護に対する考慮
+* ここまでで説明した内容は、システム動作中の保護に対する考え方である
+* 一般的には量産時にデバッガやROMライタ接続を禁止してセキュリティ強度を引き上げる考え方もあり、RXマイコンでは以下のようなメモリ保護機能がある。
+    * https://www.renesas.com/jp/ja/doc/products/mpumcu/apn/rx/002/r01an0896jj0400-rx.pdf
 
 # AWS IoT Console ではできない OTA関連の AWS CLI の役に立つコマンド
 * コード署名プロファイルのリストを取得

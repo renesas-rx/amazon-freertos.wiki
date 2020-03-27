@@ -29,7 +29,9 @@ PC-----------------+
 
 # ソフトウェア環境@RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas-rx/amazon-freertos
-    * 動作確認済みのコミット: xxxxxxxxxxxxxxxxxxxxx
+    * 動作確認済みのコミット: https://github.com/renesas-rx/amazon-freertos/releases/tag/v1.4.7-rx-0.1.17
+        * NGが2件出るが、NGについてAmazonに問い合わせし問題ないことを確認。
+            * test result log: https://raw.githubusercontent.com/wiki/renesas-rx/amazon-freertos/data/20191225-001652.zip
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[Amazon FreeRTOS の以前の IDT バージョン](https://docs.aws.amazon.com/freertos/latest/userguide/idt-prev-versions-afr.html) を入手
@@ -38,6 +40,8 @@ PC-----------------+
         * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
 
 * [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
+* Java 
+    * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
 
 # デバイステスタ実行手順
 1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
@@ -192,6 +196,9 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 # build.bat の例
 * <<C:\Renesas\e2_studio_v760\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
+* 以下コマンドラインは、e2 studioのサイレントビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
+    * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒なので、GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグするが、テストフェーズに移り自動テスト環境にプロジェクトを組み込みたい際に、改めてmakefileを作らなくても既存のプロジェクトファイルを使ってコマンドラインからビルド制御でき、非常に便利である
+
 ```
 C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_afreertos_win\results -import C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio -cleanBuild all
 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2\HardwareDebug\boot_loader.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot"
@@ -200,6 +207,8 @@ C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -app
 ```
 # flash.bat の例
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
+* GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
+
 ```
 "C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project_dummy.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
 "C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
