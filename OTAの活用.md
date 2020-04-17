@@ -14,8 +14,9 @@
     1. システムのファームウェアが正しい状態であることを確認し、選択的にシステムのファームウェアをロードし起動する機構
 
 * Amazon FreeRTOS Qualification Developer Guideにブートローダが備えるべき要件がまとめられている
-    * [Amazon FreeRTOS Qualification Developer Guide Bootloader要件](https://github.com/aws/amazon-freertos/blob/master/tests/Amazon%20FreeRTOS%20Qualification%20Developer%20Guide.pdf)
+    * [Amazon FreeRTOS Qualification Developer Guide Bootloader要件](https://github.com/renesas-rx/amazon-freertos/blob/master/tests/Amazon%20FreeRTOS%20Qualification%20Developer%20Guide.pdf)
         * Appendix J: Bootloader 参照
+        * 2020/04/17現在この項目は新しいものに進化している。追従について要検討。
 
 ## ブートローダに求められる要件(Amazon FreeRTOS Qualification Developer Guideより)
 1. The bootloader shall be stored in non-volatile memory so it cannot be overwritten.
