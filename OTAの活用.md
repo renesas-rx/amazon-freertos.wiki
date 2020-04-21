@@ -783,11 +783,5 @@ $ aws signer cancel-signing-profile --profile-name <user_profile_name>
 		* LIFECYCLE_STATE_INSTALLING：フラッシュインストール状態
 		* LIFECYCLE_STATE_VALID：フラッシュ有効状態
 		* LIFECYCLE_STATE_INVALID：フラッシュ無効状態
-* 上記の状態遷移図をは次の通り。
+* ブートローダの状態遷移図は次の通り。
 	* (状態遷移図の状態名は、上記の状態名を一部を省略したりWAITとCOMPLETEを1つにまとめた状態名になっています。例：BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2 → BANK0_INSTALL_SECURE_BOOT_WRITE_XXX2）
-
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" width="480px" target="_blank"></a>
-
-<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" width="480px" target="_blank"></a>
-
-```
