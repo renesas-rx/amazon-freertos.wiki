@@ -743,3 +743,51 @@ $ aws signer list-signing-profiles
 ```
 $ aws signer cancel-signing-profile --profile-name <user_profile_name>
 ```
+
+# ブートローダの設計情報
+* ブートローダー処理では2種類のステータスを持っています。
+	* [ブートローダーステータス]
+		* BOOT_LOADER_STATE_INITIALIZING：初期化中
+		* BOOT_LOADER_STATE_BANK1_CHECK：バンク1の状態確認中
+		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_ERASE_WAIT：バンク1のライフサイクル領域の消去待ち
+		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_ERASE_COMPLETE：バンク1のライフサイクル領域の消去完了
+		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_WRITE_WAIT：バンク1のライフサイクル領域の書込み待ち
+		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_WRITE_COMPLETE：バンク1のライフサイクル領域の書込み完了
+		* BOOT_LOADER_STATE_BANK0_CHECK：バンク0の状態確認中
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_ERASE_WAIT：バンク0のセキュアブート領域の消去待ち
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_ERASE_COMPLETE：バンク0のセキュアブート領域の消去完了
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT1：バンク0のセキュアブート領域の書込み待ち1
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_COMPLETE1：バンク0のセキュアブート領域の書込み完了1
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2：バンク0のセキュアブート領域の書込み待ち2
+		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_COMPLETE2：バンク0のセキュアブート領域の書込み完了2
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_ERASE_WAIT：データフラッシュ領域の消去待ち
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_ERASE_COMPLETE：データフラッシュ領域の消去完了
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_ERASE_WAIT：バンク0のコードフラッシュ領域の消去待ち
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_ERASE_COMPLETE：バンク0のコードフラッシュ領域の消去完了
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_READ_WAIT：バンク0のコードフラッシュ領域の読出し待ち
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_READ_COMPLETE：バンク0のコードフラッシュ領域の読出し完了
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_WRITE_WAIT：バンク0のコードフラッシュ領域の書込み待ち
+		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_WRITE_COMPLETE：バンク0のコードフラッシュ領域の書込み完了
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_READ_WAIT：データフラッシュ領域の読出し待ち
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_READ_COMPLETE：データフラッシュ領域の読出し完了
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_WRITE_WAIT：データフラッシュ領域の書込み待ち
+		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_WRITE_COMPLETE：データフラッシュ領域の書込み完了
+		* BOOT_LOADER_STATE_BANK0_UPDATE_CHECK：バンク0のアップデート状態確認中
+		* BOOT_LOADER_STATE_BANK1_UPDATE_CODE_FLASH_ERASE_WAIT：バンク1のコードフラッシュ領域の消去待ち
+		* BOOT_LOADER_STATE_BANK1_UPDATE_CODE_FLASH_ERASE_COMPLETE ：バンク1のコードフラッシュ領域の消去完了
+		* BOOT_LOADER_STATE_FINALIZE：完了
+		* BOOT_LOADER_STATE_FATAL_ERROR：エラー状態
+	* [フラッシュメモリライフサイクルステータス]
+		* LIFECYCLE_STATE_BLANK：フラッシュブランク状態
+		* LIFECYCLE_STATE_TESTING：フラッシュテスト状態
+		* LIFECYCLE_STATE_INSTALLING：フラッシュインストール状態
+		* LIFECYCLE_STATE_VALID：フラッシュ有効状態
+		* LIFECYCLE_STATE_INVALID：フラッシュ無効状態
+* 上記の状態遷移図をは次の通り。
+	* (状態遷移図の状態名は、上記の状態名を一部を省略したりWAITとCOMPLETEを1つにまとめた状態名になっています。例：BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2 → BANK0_INSTALL_SECURE_BOOT_WRITE_XXX2）
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_all_services.png" width="480px" target="_blank"></a>
+
+<a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws_iot_core.png" width="480px" target="_blank"></a>
+
+```
