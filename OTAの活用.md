@@ -745,8 +745,8 @@ $ aws signer cancel-signing-profile --profile-name <user_profile_name>
 ```
 
 # ブートローダの設計情報
-* ブートローダー処理では2種類のステータスを持っています。
-	* [ブートローダーステータス]
+* ブートローダでは2種類のステータスにて処理を行っています。
+	* [ブートローダ・ステータス]
 		* BOOT_LOADER_STATE_INITIALIZING：初期化中
 		* BOOT_LOADER_STATE_BANK1_CHECK：バンク1の状態確認中
 		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_ERASE_WAIT：バンク1のライフサイクル領域の消去待ち
@@ -777,11 +777,10 @@ $ aws signer cancel-signing-profile --profile-name <user_profile_name>
 		* BOOT_LOADER_STATE_BANK1_UPDATE_CODE_FLASH_ERASE_COMPLETE ：バンク1のコードフラッシュ領域の消去完了
 		* BOOT_LOADER_STATE_FINALIZE：完了
 		* BOOT_LOADER_STATE_FATAL_ERROR：エラー状態
-	* [フラッシュメモリライフサイクルステータス]
-		* LIFECYCLE_STATE_BLANK：フラッシュブランク状態
-		* LIFECYCLE_STATE_TESTING：フラッシュテスト状態
-		* LIFECYCLE_STATE_INSTALLING：フラッシュインストール状態
-		* LIFECYCLE_STATE_VALID：フラッシュ有効状態
-		* LIFECYCLE_STATE_INVALID：フラッシュ無効状態
-* ブートローダの状態遷移図は次の通り。
-	* (状態遷移図の状態名は、上記の状態名を一部を省略したりWAITとCOMPLETEを1つにまとめた状態名になっています。例：BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2 → BANK0_INSTALL_SECURE_BOOT_WRITE_XXX2）
+	* [フラッシュメモリ・ライフサイクルステータス]
+		* LIFECYCLE_STATE_BLANK：フラッシュメモリ・ブランク状態
+		* LIFECYCLE_STATE_TESTING：フラッシュメモリ・テスト状態
+		* LIFECYCLE_STATE_INSTALLING：フラッシュメモリ・インストール状態
+		* LIFECYCLE_STATE_VALID：フラッシュメモリ有効状態
+		* LIFECYCLE_STATE_INVALID：フラッシュメモリ無効状態
+* ブートローダの状態遷移図は次の通り。(状態遷移図の状態名は、上記の状態名を一部を省略したりWAITとCOMPLETEを1つにまとめた状態名になっています。例：BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2 → BANK0_INSTALL_SECURE_BOOT_WRITE_XXX2）
