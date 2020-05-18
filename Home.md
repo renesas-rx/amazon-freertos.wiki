@@ -4,6 +4,9 @@ Welcome to the amazon-freertos wiki!
 * Currently, simple version of document exists in following URL.
 	* [RX MCUs Amazon FreeRTOS: readme](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas)
 * If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services](https://docs.aws.amazon.com/freertos/latest/userguide/index.html).
+* You can use e2 studio v7.8, 2020-04 or earlier.
+    * Please use following URL source code if you would use later version of e2 studio
+        * https://github.com/renesas/amazon-freertos
 
 Currently, following contents are for Japanese only.
 
@@ -14,6 +17,11 @@ Currently, following contents are for Japanese only.
 RX65Nを用いたAmazon FreeRTOSの使用方法を解説します。
 Amazon FreeRTOSを用いてRX65NをAWS(Amazon Web Services)に接続することが可能です。
 RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各種サービスと連携させることができます。
+
+e2 studio v7.8, 2020-04 またはこれより古いバージョンを使ってください。
+より新しいバージョンのe2 studio を使用する場合は、以下リポジトリを参照してください。
+
+https://github.com/renesas/amazon-freertos
 
 # 開発環境
 1. [[開発環境を揃える]]
