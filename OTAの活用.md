@@ -1,7 +1,8 @@
 # はじめに
 
 * 本稿ではAmazon FreeRTOSのOTA機能を活用するために必要な情報をまとめます。
-* 本稿は[新ページ](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8)に移行中で以降本稿はアップデートされません。(2020/06/14更新停止)
+* 本稿は[新ページ](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8)に移行しました。
+    * 以降本稿はアップデートされません。(2020/06/14更新停止)
 * 本稿はAmazon FreeRTOS V1.4.7向けに作られており、最新版とは異なる内容が含まれます。
 * 以降説明では「ですます調」でなくなります。
 
