@@ -271,15 +271,15 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <768KB>   |
- |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
+ |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  initial firmware    | <768KB>   |
- |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
+ |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+7. Bootloader(mirror)がinitial firmwareを検証する
 8. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
 FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
 * 具体的な変更方法
@@ -297,11 +297,11 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  next firmware       | <768KB>   |
- |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
+ |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  initial firmware    | <768KB>   |
- |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
+ |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
@@ -318,7 +318,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-13. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
+13. Bootloaderがnext firmwareを検証し、temporary areaに残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <768KB>   |
