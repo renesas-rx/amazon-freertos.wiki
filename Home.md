@@ -1,4 +1,11 @@
 Welcome to the amazon-freertos wiki!
+
+----
+* This repository is now terminating. Please refer to new repository: 
+* このリポジトリは更新終了しております。以下新リポジトリを参照してください。
+    * https://github.com/renesas/amazon-freertos
+----
+
 * Now we are trying translating this documents to English.
 * Stable release is here: https://github.com/renesas-rx/amazon-freertos/releases/
 * Currently, simple version of document exists in following URL.
